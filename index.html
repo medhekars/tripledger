@@ -1537,7 +1537,7 @@
         filterCategory: 'All',
         filterPaidBy: 'All',
         activeDonutCat: null,
-        formCategory: 'Groceries',
+        formCategory: 'Milk',
         formPayment: 'UPI',
         formPaidBy: '',
         showAddMemberInline: false,
@@ -2217,7 +2217,7 @@
           if ($('expModalTitle')) $('expModalTitle').textContent = isTrips ? 'Add Trip Expense' : 'Add Personal Expense';
           if ($('expIdInput')) $('expIdInput').value = '';
           if ($('expAmountInput')) $('expAmountInput').value = '';
-          ui.formCategory = isTrips ? 'Food' : 'Groceries';
+          ui.formCategory = isTrips ? 'Food' : 'Milk';
           ui.formPayment = 'UPI';
           ui.formPaidBy = state.myName.trim() || (state.familyMembers[0] || 'Me');
           if ($('expDateInput')) $('expDateInput').value = todayISO();
