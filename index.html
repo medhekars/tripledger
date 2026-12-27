@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TripLedger" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <meta name="theme-color" content="#090D16" id="metaThemeColor" />
   <title>TripLedger — Family &amp; Personal Expenses</title>
-  <link rel="apple-touch-icon" href="icon.png">
-  <meta name="apple-mobile-web-app-title" content="TripLedger">
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS — Sleek Obsidian Dark Mode (Default) + Light Mode
@@ -1144,7 +1144,11 @@
           <div class="context-label">Active Trip</div>
           <select id="tripSwitcherSelect" class="trip-dropdown" aria-label="Select Active Trip"></select>
         </div>
-        <button class="pill-btn active" id="quickNewTripBtn">+ Trip</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button class="circle-btn" id="quickEditTripBtn" aria-label="Edit Active Trip" title="Edit Trip & Budget" style="font-size:14px;">✎</button>
+          <button class="circle-btn" id="quickDeleteTripBtn" aria-label="Delete Active Trip" title="Delete Trip" style="font-size:14px;color:var(--rose);">🗑</button>
+          <button class="pill-btn active" id="quickNewTripBtn">+ Trip</button>
+        </div>
       </div>
 
       <!-- CONTEXT BAR: PERSONAL -->
@@ -1504,6 +1508,7 @@
         { id: 'Stay', emoji: '🏨', color: '#8B5CF6' },
         { id: 'Food', emoji: '🍽️', color: '#F43F5E' },
         { id: 'Milk', emoji: '🥛', color: '#38BDF8' },
+        { id: 'Flowers', emoji: '🌸', color: '#F472B6' },
         { id: 'Transport', emoji: '🚕', color: '#6366F1' },
         { id: 'Sightseeing', emoji: '🎟️', color: '#06B6D4' },
         { id: 'Shopping', emoji: '🛍️', color: '#EC4899' },
@@ -1512,6 +1517,7 @@
 
       const PERSONAL_CATEGORIES = [
         { id: 'Milk', emoji: '🥛', color: '#38BDF8' },
+        { id: 'Flowers', emoji: '🌸', color: '#F472B6' },
         { id: 'Groceries', emoji: '🛒', color: '#10B981' },
         { id: 'Dining', emoji: '🍽️', color: '#F43F5E' },
         { id: 'Bills', emoji: '⚡', color: '#06B6D4' },
@@ -1612,6 +1618,7 @@
       }
 
       function getActiveTrip() {
+        if (!state.trips.length) return null;
         return state.trips.find(t => t.id === state.activeTripId) || state.trips[0];
       }
 
@@ -1625,7 +1632,10 @@
       }
 
       function getScopedExpenses() {
-        if (ui.mode === 'trips') return getActiveTrip().expenses || [];
+        if (ui.mode === 'trips') {
+          const trip = getActiveTrip();
+          return trip && Array.isArray(trip.expenses) ? trip.expenses : [];
+        }
         if (ui.personalAllTime) return state.personalExpenses;
         const prefix = `${ui.personalYear}-${String(ui.personalMonth + 1).padStart(2, '0')}`;
         return state.personalExpenses.filter(e => (e.date || '').startsWith(prefix));
@@ -1710,7 +1720,16 @@
 
         if (isTrips) {
           const sel = document.getElementById('tripSwitcherSelect');
-          sel.innerHTML = state.trips.map(t => `<option value="${t.id}" ${t.id === state.activeTripId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+          const hasTrips = state.trips.length > 0;
+          if (hasTrips) {
+            sel.disabled = false;
+            sel.innerHTML = state.trips.map(t => `<option value="${t.id}" ${t.id === state.activeTripId ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
+          } else {
+            sel.disabled = true;
+            sel.innerHTML = '<option value="">No trips yet — tap + Trip</option>';
+          }
+          document.getElementById('quickEditTripBtn').style.display = hasTrips ? 'inline-flex' : 'none';
+          document.getElementById('quickDeleteTripBtn').style.display = hasTrips ? 'inline-flex' : 'none';
         } else {
           const mDate = new Date(ui.personalYear, ui.personalMonth, 1);
           document.getElementById('personalMonthTitle').textContent = ui.personalAllTime
@@ -1736,12 +1755,13 @@
          ======================================================================== */
       function renderDashboard(expenses) {
         const isTrips = ui.mode === 'trips';
+        const activeTrip = isTrips ? getActiveTrip() : null;
         const total = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
         const days = new Set(expenses.map(e => e.date).filter(Boolean)).size;
         const dailyAvg = days > 0 ? total / days : 0;
 
         document.getElementById('heroEyebrow').textContent = isTrips
-          ? `${getActiveTrip().name} · Total Spent`
+          ? (activeTrip ? `${activeTrip.name} · Total Spent` : 'No Active Trip')
           : (ui.personalAllTime ? 'Personal · All-Time Spent' : `Personal · ${document.getElementById('personalMonthTitle').textContent}`);
         document.getElementById('heroTotal').textContent = fmtMoney(total);
         document.getElementById('heroCount').textContent = expenses.length;
@@ -1749,7 +1769,7 @@
 
         // Budget Progress Bar (Trip Budget or Personal Monthly Budget)
         const budgetVal = isTrips
-          ? Number(getActiveTrip().budget || 0)
+          ? Number((activeTrip && activeTrip.budget) || 0)
           : (!ui.personalAllTime ? Number(state.settings.personalMonthlyBudget || 0) : 0);
 
         const bBox = document.getElementById('heroBudgetBox');
@@ -2023,27 +2043,32 @@
         document.getElementById('syncPersonalSection').style.display = isTrips ? 'none' : 'block';
 
         if (isTrips) {
-          document.getElementById('tripManagerList').innerHTML = state.trips.map(t => {
-            const active = t.id === state.activeTripId;
-            const sum = (t.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
-            const dates = t.startDate ? (t.endDate ? `${fmtShortDay(t.startDate)} – ${fmtShortDay(t.endDate)}` : fmtShortDay(t.startDate)) : '';
-            return `
-              <div class="trip-row">
-                <div class="trip-row-info" data-select-trip="${t.id}">
-                  <div class="trip-row-title">
-                    <span>${esc(t.name)}</span>
-                    ${active ? '<span class="active-tag">Active</span>' : ''}
+          const listEl = document.getElementById('tripManagerList');
+          if (!state.trips.length) {
+            listEl.innerHTML = `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:12px 0;">No trips yet. Tap <strong>+ New Trip</strong> to create one.</div>`;
+          } else {
+            listEl.innerHTML = state.trips.map(t => {
+              const active = t.id === state.activeTripId;
+              const sum = (t.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
+              const dates = t.startDate ? (t.endDate ? `${fmtShortDay(t.startDate)} – ${fmtShortDay(t.endDate)}` : fmtShortDay(t.startDate)) : '';
+              return `
+                <div class="trip-row">
+                  <div class="trip-row-info" data-select-trip="${t.id}">
+                    <div class="trip-row-title">
+                      <span>${esc(t.name)}</span>
+                      ${active ? '<span class="active-tag">Active</span>' : ''}
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                      ${fmtMoney(sum)} · ${(t.expenses || []).length} entries${dates ? ' · ' + dates : ''}
+                    </div>
                   </div>
-                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-                    ${fmtMoney(sum)} · ${(t.expenses || []).length} entries${dates ? ' · ' + dates : ''}
+                  <div style="display:flex;gap:6px;">
+                    <button class="circle-btn" data-edit-trip="${t.id}" aria-label="Edit Trip" style="font-size:14px;">✎</button>
+                    <button class="circle-btn" data-del-trip="${t.id}" aria-label="Delete Trip" style="font-size:14px;color:var(--rose);">🗑</button>
                   </div>
-                </div>
-                <div style="display:flex;gap:6px;">
-                  <button class="circle-btn" data-edit-trip="${t.id}" aria-label="Edit Trip" style="font-size:14px;">✎</button>
-                  <button class="circle-btn" data-del-trip="${t.id}" aria-label="Delete Trip" style="font-size:14px;color:var(--rose);">🗑</button>
-                </div>
-              </div>`;
-          }).join('');
+                </div>`;
+            }).join('');
+          }
         }
       }
 
@@ -2083,6 +2108,11 @@
 
       function openExpenseModal(expId) {
         const isTrips = ui.mode === 'trips';
+        if (isTrips && !getActiveTrip()) {
+          showToast('Create a trip first');
+          document.getElementById('quickNewTripBtn').click();
+          return;
+        }
         document.getElementById('expCurrencySym').textContent = sym();
         document.getElementById('expPaidBySection').style.display = isTrips ? 'block' : 'none';
         const delBtn = document.getElementById('deleteExpBtn');
@@ -2170,6 +2200,7 @@
       async function smartMergeTripFiles(files) {
         if (!files || !files.length) return;
         const trip = getActiveTrip();
+        if (!trip) { showToast('Create a trip first'); return; }
         if (!Array.isArray(trip.expenses)) trip.expenses = [];
 
         let added = 0, updated = 0, skipped = 0, blocked = 0;
@@ -2428,27 +2459,7 @@
         document.getElementById('settingsModal').addEventListener('click', e => {
           if (e.target.id === 'settingsModal') closeModal('settingsModal');
         });
-        document.getElementById('themeDarkBtn').addEventListener('click', () => {
-          state.settings.theme = 'dark'; applyTheme();
-          document.getElementById('themeDarkBtn').classList.add('active');
-          document.getElementById('themeLightBtn').classList.remove('active');
-          saveState();
-        });
-        document.getElementById('themeLightBtn').addEventListener('click', () => {
-          state.settings.theme = 'light'; applyTheme();
-          document.getElementById('themeLightBtn').classList.add('active');
-          document.getElementById('themeDarkBtn').classList.remove('active');
-          saveState();
-        });
-        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
-          state.settings.myName = document.getElementById('setMyName').value.trim();
-          state.settings.currency = document.getElementById('setCurrency').value.trim() || '₹';
-          state.settings.personalMonthlyBudget = parseFloat(document.getElementById('setPersonalBudget').value.replace(/,/g, '')) || 0;
-          saveState(); closeModal('settingsModal'); renderAll(); showToast('Settings saved');
-        });
-        document.getElementById('loadSampleTripBtn').addEventListener('click', loadSampleTrip);
-
-        // Trip Modal (New / Edit)
+        // Trip Modal (New / Edit / Delete helpers)
         const openNewTrip = () => {
           document.getElementById('tripModalTitle').textContent = 'New Trip';
           document.getElementById('tripEditId').value = '';
@@ -2458,8 +2469,47 @@
           document.getElementById('tripBudgetInput').value = '';
           document.getElementById('tripModal').classList.add('open');
         };
+        const openEditTrip = (tripId) => {
+          const t = state.trips.find(x => x.id === tripId);
+          if (!t) return;
+          document.getElementById('tripModalTitle').textContent = 'Edit Trip';
+          document.getElementById('tripEditId').value = t.id;
+          document.getElementById('tripNameInput').value = t.name;
+          document.getElementById('tripStartInput').value = t.startDate || '';
+          document.getElementById('tripEndInput').value = t.endDate || '';
+          document.getElementById('tripBudgetInput').value = t.budget || '';
+          document.getElementById('tripModal').classList.add('open');
+        };
+        const requestDeleteTrip = (tripId) => {
+          const t = state.trips.find(x => x.id === tripId);
+          if (!t) return;
+          const count = (t.expenses || []).length;
+          openConfirm(
+            'Delete Trip?',
+            `Delete "${t.name}" and all ${count} expense${count === 1 ? '' : 's'} inside it? This cannot be undone.`,
+            'Delete Trip',
+            () => {
+              state.trips = state.trips.filter(x => x.id !== tripId);
+              if (state.activeTripId === tripId) {
+                state.activeTripId = state.trips.length ? state.trips[0].id : null;
+              }
+              saveState();
+              renderAll();
+              showToast('Trip deleted');
+            }
+          );
+        };
+
         document.getElementById('quickNewTripBtn').addEventListener('click', openNewTrip);
         document.getElementById('openNewTripBtn').addEventListener('click', openNewTrip);
+        document.getElementById('quickEditTripBtn').addEventListener('click', () => {
+          const active = getActiveTrip();
+          if (active) openEditTrip(active.id);
+        });
+        document.getElementById('quickDeleteTripBtn').addEventListener('click', () => {
+          const active = getActiveTrip();
+          if (active) requestDeleteTrip(active.id);
+        });
         document.getElementById('closeTripModalBtn').addEventListener('click', () => closeModal('tripModal'));
         document.getElementById('tripModal').addEventListener('click', e => {
           if (e.target.id === 'tripModal') closeModal('tripModal');
@@ -2491,34 +2541,15 @@
           const sel = e.target.closest('[data-select-trip]');
           if (sel) { state.activeTripId = sel.dataset.selectTrip; saveState(); renderAll(); showToast('Switched trip'); return; }
           const ed = e.target.closest('[data-edit-trip]');
-          if (ed) {
-            const t = state.trips.find(x => x.id === ed.dataset.editTrip);
-            if (!t) return;
-            document.getElementById('tripModalTitle').textContent = 'Edit Trip';
-            document.getElementById('tripEditId').value = t.id;
-            document.getElementById('tripNameInput').value = t.name;
-            document.getElementById('tripStartInput').value = t.startDate || '';
-            document.getElementById('tripEndInput').value = t.endDate || '';
-            document.getElementById('tripBudgetInput').value = t.budget || '';
-            document.getElementById('tripModal').classList.add('open');
-            return;
-          }
+          if (ed) { openEditTrip(ed.dataset.editTrip); return; }
           const del = e.target.closest('[data-del-trip]');
-          if (del) {
-            if (state.trips.length <= 1) { showToast('Keep at least one trip'); return; }
-            const tid = del.dataset.delTrip;
-            const t = state.trips.find(x => x.id === tid);
-            openConfirm('Delete Trip?', `Delete "${t ? t.name : 'this trip'}" and all its expenses?`, 'Delete', () => {
-              state.trips = state.trips.filter(x => x.id !== tid);
-              if (state.activeTripId === tid) state.activeTripId = state.trips[0].id;
-              saveState(); renderAll(); showToast('Trip deleted');
-            });
-          }
+          if (del) { requestDeleteTrip(del.dataset.delTrip); }
         });
 
         // Trip Export & Smart Merge
         document.getElementById('exportTripJsonBtn').addEventListener('click', () => {
           const trip = getActiveTrip();
+          if (!trip) { showToast('No active trip to export'); return; }
           const payload = {
             exportType: 'trip',
             version: 4,
@@ -2532,7 +2563,7 @@
         });
         document.getElementById('exportTripCsvBtn').addEventListener('click', () => {
           const trip = getActiveTrip();
-          if (!trip.expenses || !trip.expenses.length) { showToast('No expenses to export'); return; }
+          if (!trip || !trip.expenses || !trip.expenses.length) { showToast('No expenses to export'); return; }
           downloadBlob(toCSV(trip.expenses, true), `${safeFilePart(trip.name)}_${safeFilePart(state.settings.myName)}.csv`, 'text/csv;charset=utf-8;');
           showToast('Exported Trip CSV');
         });
