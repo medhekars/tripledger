@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TripLedger" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -17,7 +18,7 @@
       --bg-app: #090D16;
       --bg-card: #121826;
       --bg-elevated: #1B2436;
-      --bg-nav: rgba(9, 13, 22, 0.88);
+      --bg-nav: rgba(9, 13, 22, 0.90);
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
 
@@ -60,7 +61,7 @@
       --bg-app: #F2F4F8;
       --bg-card: #FFFFFF;
       --bg-elevated: #E9EEF5;
-      --bg-nav: rgba(255, 255, 255, 0.92);
+      --bg-nav: rgba(255, 255, 255, 0.94);
       --border: rgba(15, 23, 42, 0.08);
       --border-strong: rgba(15, 23, 42, 0.15);
 
@@ -108,7 +109,7 @@
     }
 
     /* ==========================================================================
-       3. STICKY HEADER & WORKSPACE TABS
+       3. STICKY HEADER & TOP WORKSPACE SWITCHER
        ========================================================================== */
     .app-header {
       position: sticky;
@@ -154,7 +155,6 @@
       background: linear-gradient(135deg, var(--indigo), var(--cyan));
     }
 
-    /* Guaranteed 44x44px minimum touch target for Settings button */
     .settings-btn {
       min-width: 44px;
       min-height: 44px;
@@ -173,9 +173,7 @@
       cursor: pointer;
     }
 
-    .settings-btn:active {
-      transform: scale(0.95);
-    }
+    .settings-btn:active { transform: scale(0.95); }
 
     .segmented {
       display: grid;
@@ -193,7 +191,7 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -210,20 +208,15 @@
     }
 
     /* ==========================================================================
-       4. MAIN CONTENT & CONTEXT BARS
+       4. MAIN CONTENT, SUB-BARS & TAB VIEWS
        ========================================================================== */
     .app-main {
       flex: 1;
-      padding: 14px 16px calc(104px + env(safe-area-inset-bottom, 0px));
+      padding: 14px 16px calc(116px + env(safe-area-inset-bottom, 0px));
     }
 
-    .workspace {
-      display: none;
-    }
-
-    .workspace.active {
-      display: block;
-    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
 
     .context-bar {
       display: flex;
@@ -234,7 +227,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 10px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -306,9 +299,7 @@
       flex-shrink: 0;
     }
 
-    .circle-btn:active {
-      transform: scale(0.92);
-    }
+    .circle-btn:active { transform: scale(0.92); }
 
     .pill-btn {
       min-height: 36px;
@@ -332,13 +323,6 @@
       background: var(--active-accent);
       color: #FFFFFF;
       border-color: transparent;
-    }
-
-    .quick-actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
     }
 
     /* ==========================================================================
@@ -370,7 +354,6 @@
       color: var(--text-muted);
     }
 
-    /* Hero Summary Card */
     .hero-card {
       background: linear-gradient(135deg, #2E1065 0%, #5B21B6 50%, #7C3AED 100%);
       color: #FFFFFF;
@@ -385,7 +368,7 @@
     .hero-eyebrow {
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
     }
 
     .hero-amount {
@@ -449,7 +432,7 @@
     .budget-fill.warn { background: var(--amber); }
     .budget-fill.over { background: var(--rose); }
 
-    /* Horizontal Bars (Spent By & Payment Modes) */
+    /* Horizontal Bars */
     .hbar-item { margin-bottom: 12px; }
     .hbar-item:last-child { margin-bottom: 0; }
 
@@ -551,7 +534,7 @@
       min-width: 165px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .legend-row {
@@ -565,9 +548,7 @@
       cursor: pointer;
     }
 
-    .legend-row.active {
-      background: var(--bg-elevated);
-    }
+    .legend-row.active { background: var(--bg-elevated); }
 
     .legend-left {
       display: flex;
@@ -619,9 +600,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .vbar-col.active .vbar-amt {
-      color: var(--cyan);
-    }
+    .vbar-col.active .vbar-amt { color: var(--cyan); }
 
     .vbar-track {
       width: 100%;
@@ -653,7 +632,7 @@
     }
 
     /* ==========================================================================
-       6. SEARCH, FILTER CHIPS & EXPENSE LIST
+       6. EXPENSES TAB: SEARCH, FILTERS & GROUPED LIST
        ========================================================================== */
     .search-input {
       width: 100%;
@@ -668,8 +647,26 @@
       margin-bottom: 10px;
     }
 
-    .search-input:focus {
-      border-color: var(--active-accent);
+    .search-input:focus { border-color: var(--active-accent); }
+
+    .filter-select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
     }
 
     .chip-strip {
@@ -797,7 +794,28 @@
     }
 
     /* ==========================================================================
-       7. BUTTONS & FLOATING "+" FAB
+       7. SYNC DATA TAB CARDS
+       ========================================================================== */
+    .sync-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .safe-note {
+      display: inline-block;
+      background: var(--success-soft);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 12px;
+    }
+
+    /* ==========================================================================
+       8. BUTTONS, FIXED BOTTOM TAB BAR & FLOATING "+" FAB
        ========================================================================== */
     .btn {
       display: inline-flex;
@@ -805,7 +823,7 @@
       justify-content: center;
       gap: 7px;
       min-height: 44px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-size: 14px;
@@ -822,12 +840,57 @@
     .btn-full { width: 100%; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    /* Fixed 3-Tab Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-nav);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .nav-tab-icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .nav-tab.active {
+      color: var(--active-accent);
+    }
+
+    /* Floating Action Button above Bottom Nav */
     .fab-btn {
       position: fixed;
-      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
       right: max(18px, calc(50% - 252px));
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: var(--radius-full);
       background: linear-gradient(135deg, var(--violet), var(--rose));
       color: #FFFFFF;
@@ -840,7 +903,7 @@
       font-weight: 400;
       line-height: 1;
       cursor: pointer;
-      z-index: 40;
+      z-index: 45;
     }
 
     body.mode-trips .fab-btn {
@@ -850,7 +913,7 @@
     .fab-btn:active { transform: scale(0.92); }
 
     /* ==========================================================================
-       8. MODALS, FORMS & CHIPS (16px+ INPUTS FOR ZERO iOS ZOOM)
+       9. MODALS, FORMS & CHIPS (16px+ INPUTS FOR ZERO iOS ZOOM)
        ========================================================================== */
     .modal-overlay {
       position: fixed;
@@ -1000,17 +1063,6 @@
       margin: 0 0 10px 0;
     }
 
-    .safe-note {
-      display: inline-block;
-      background: var(--success-soft);
-      color: var(--emerald);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      margin-bottom: 10px;
-    }
-
     .inline-error {
       display: none;
       color: var(--rose);
@@ -1061,149 +1113,89 @@
         </button>
       </div>
 
-      <!-- TWO ISOLATED WORKSPACES: PERSONAL (DEFAULT FIRST) | TRIPS -->
+      <!-- TOP WORKSPACE SWITCHER: PERSONAL (DEFAULT FIRST) | TRIPS -->
       <div class="segmented" role="tablist">
         <button type="button" class="seg-btn active" id="segPersonalBtn" role="tab" aria-selected="true">🔒 Personal</button>
         <button type="button" class="seg-btn" id="segTripsBtn" role="tab" aria-selected="false">✈️ Trips</button>
       </div>
     </header>
 
-    <!-- MAIN WORKSPACES -->
+    <!-- MAIN CONTENT -->
     <main class="app-main">
-      <!-- ====================================================================
-           WORKSPACE 1: PERSONAL EXPENSES (DEFAULT)
-           ==================================================================== -->
-      <section class="workspace active" id="personalWorkspace">
-        <div class="context-bar">
-          <div class="month-controls">
-            <button type="button" class="circle-btn" id="prevMonthBtn" aria-label="Previous Month">‹</button>
-            <span class="month-title" id="personalMonthTitle">Dec 2026</span>
-            <button type="button" class="circle-btn" id="nextMonthBtn" aria-label="Next Month">›</button>
-          </div>
-          <button type="button" class="pill-btn" id="allTimeToggleBtn">All Time</button>
+      <!-- WORKSPACE SUB-BAR: PERSONAL -->
+      <div class="context-bar" id="personalSubBar">
+        <div class="month-controls">
+          <button type="button" class="circle-btn" id="prevMonthBtn" aria-label="Previous Month">‹</button>
+          <span class="month-title" id="personalMonthTitle">Dec 2026</span>
+          <button type="button" class="circle-btn" id="nextMonthBtn" aria-label="Next Month">›</button>
         </div>
+        <button type="button" class="pill-btn" id="allTimeToggleBtn">All Time</button>
+      </div>
 
+      <!-- WORKSPACE SUB-BAR: TRIPS -->
+      <div class="context-bar" id="tripsSubBar" style="display:none;">
+        <div class="trip-select-wrap">
+          <div class="context-label">Active Trip</div>
+          <select id="tripSelect" class="trip-dropdown" aria-label="Select Active Trip"></select>
+        </div>
+        <div class="trip-bar-actions">
+          <button type="button" class="pill-btn active" id="newTripBtn">+ New</button>
+          <button type="button" class="circle-btn" id="editTripBtn" aria-label="Edit Trip" title="Edit Trip &amp; Budget">✎</button>
+          <button type="button" class="circle-btn" id="deleteTripBtn" aria-label="Delete Trip" title="Delete Trip" style="color:var(--rose);">🗑</button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           BOTTOM TAB 1: DASHBOARD
+           ==================================================================== -->
+      <section class="tab-view active" id="tabDashboard">
         <div class="card hero-card">
-          <div class="hero-eyebrow" id="personalHeroEyebrow">Personal · Dec 2026</div>
-          <div class="hero-amount" id="personalHeroTotal">₹0</div>
+          <div class="hero-eyebrow" id="heroEyebrow">Personal · Dec 2026</div>
+          <div class="hero-amount" id="heroTotal">₹0</div>
           <div class="hero-metrics">
             <div>
-              <div class="hero-m-lbl">Transactions</div>
-              <div class="hero-m-val" id="personalHeroCount">0</div>
+              <div class="hero-m-lbl">Expenses</div>
+              <div class="hero-m-val" id="heroCount">0</div>
             </div>
             <div>
               <div class="hero-m-lbl">Daily Average</div>
-              <div class="hero-m-val" id="personalHeroAvg">₹0</div>
+              <div class="hero-m-val" id="heroAvg">₹0</div>
             </div>
           </div>
-          <div class="budget-box" id="personalBudgetBox" style="display:none;">
+          <div class="budget-box" id="heroBudgetBox" style="display:none;">
             <div class="budget-row">
-              <span id="personalBudgetText">Budget</span>
-              <span id="personalBudgetPct">0%</span>
+              <span id="heroBudgetText">Budget</span>
+              <span id="heroBudgetPct">0%</span>
             </div>
             <div class="budget-track">
-              <div class="budget-fill" id="personalBudgetFill" style="width:0%;"></div>
+              <div class="budget-fill" id="heroBudgetFill" style="width:0%;"></div>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <h2 class="card-title">
-            <span>Category Breakdown</span>
-            <span class="card-sub" id="personalCatSub"></span>
-          </h2>
-          <div id="personalDonutBody"></div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">
-            <span>Daily Spending Trend</span>
-            <span class="card-sub" id="personalTrendSub">Tap a bar</span>
-          </h2>
-          <div id="personalTrendBody"></div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">
-            <span>Payment Modes</span>
-            <span class="card-sub">UPI · Card · Cash · FASTag</span>
-          </h2>
-          <div id="personalPaymentBody"></div>
-        </div>
-
-        <input type="text" id="personalSearchInput" class="search-input" placeholder="Search personal notes, category, amount..." />
-        <div class="chip-strip" id="personalFilterCatChips"></div>
-        <div id="personalExpenseList"></div>
-      </section>
-
-      <!-- ====================================================================
-           WORKSPACE 2: TRIPS
-           ==================================================================== -->
-      <section class="workspace" id="tripsWorkspace">
-        <div class="context-bar">
-          <div class="trip-select-wrap">
-            <div class="context-label">Active Trip</div>
-            <select id="tripSelect" class="trip-dropdown" aria-label="Select Active Trip"></select>
-          </div>
-          <div class="trip-bar-actions">
-            <button type="button" class="pill-btn active" id="newTripBtn">+ New</button>
-            <button type="button" class="circle-btn" id="editTripBtn" aria-label="Edit Trip" title="Edit Trip &amp; Budget">✎</button>
-            <button type="button" class="circle-btn" id="deleteTripBtn" aria-label="Delete Trip" title="Delete Trip" style="color:var(--rose);">🗑</button>
-          </div>
-        </div>
-
-        <div class="quick-actions-row">
-          <button type="button" class="btn btn-emerald" id="quickSmartMergeBtn">🔄 Smart Merge</button>
-          <button type="button" class="btn btn-secondary" id="quickExportTripBtn">📤 Export Trip</button>
-        </div>
-
-        <div class="card hero-card">
-          <div class="hero-eyebrow" id="tripHeroEyebrow">Total Trip Spend</div>
-          <div class="hero-amount" id="tripHeroTotal">₹0</div>
-          <div class="hero-metrics">
-            <div>
-              <div class="hero-m-lbl">Transactions</div>
-              <div class="hero-m-val" id="tripHeroCount">0</div>
-            </div>
-            <div>
-              <div class="hero-m-lbl">Per-Day Average</div>
-              <div class="hero-m-val" id="tripHeroAvg">₹0</div>
-            </div>
-          </div>
-          <div class="budget-box" id="tripBudgetBox" style="display:none;">
-            <div class="budget-row">
-              <span id="tripBudgetText">Budget</span>
-              <span id="tripBudgetPct">0%</span>
-            </div>
-            <div class="budget-track">
-              <div class="budget-fill" id="tripBudgetFill" style="width:0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Purely Informational Spent By Summary (Zero Owing / Split Math) -->
-        <div class="card">
+        <!-- Trips Mode ONLY: Purely Informational Family Spend Summary (NO owing/split math) -->
+        <div class="card" id="spentByCard" style="display:none;">
           <h2 class="card-title">
             <span>Spent By</span>
             <span class="card-sub">Family Summary</span>
           </h2>
-          <div id="tripSpentByBody"></div>
+          <div id="spentByBody"></div>
         </div>
 
         <div class="card">
           <h2 class="card-title">
             <span>Category Breakdown</span>
-            <span class="card-sub" id="tripCatSub"></span>
+            <span class="card-sub" id="donutSub"></span>
           </h2>
-          <div id="tripDonutBody"></div>
+          <div id="donutBody"></div>
         </div>
 
         <div class="card">
           <h2 class="card-title">
             <span>Daily Spending Trend</span>
-            <span class="card-sub" id="tripTrendSub">Tap a bar</span>
+            <span class="card-sub" id="trendSub">Tap a bar</span>
           </h2>
-          <div id="tripTrendBody"></div>
+          <div id="trendBody"></div>
         </div>
 
         <div class="card">
@@ -1211,20 +1203,111 @@
             <span>Payment Modes</span>
             <span class="card-sub">UPI · Card · Cash · FASTag</span>
           </h2>
-          <div id="tripPaymentBody"></div>
+          <div id="paymentBody"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           BOTTOM TAB 2: EXPENSES
+           ==================================================================== -->
+      <section class="tab-view" id="tabExpenses">
+        <input type="text" id="expenseSearchInput" class="search-input" placeholder="Search notes, category, payment, paid by..." />
+
+        <div class="filter-select-row">
+          <select id="filterCategorySelect" class="filter-select" aria-label="Filter by Category"></select>
+          <select id="filterPaymentSelect" class="filter-select" aria-label="Filter by Payment Mode">
+            <option value="All">All Payments</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="Cash">Cash</option>
+            <option value="FASTag">FASTag</option>
+          </select>
         </div>
 
-        <input type="text" id="tripSearchInput" class="search-input" placeholder="Search trip notes, category, paid by..." />
-        <div class="chip-strip" id="tripFilterPaidByChips"></div>
-        <div id="tripExpenseList"></div>
+        <!-- Trips Mode ONLY: Paid By quick filter chips -->
+        <div class="chip-strip" id="filterPaidByChips" style="display:none;"></div>
+
+        <div id="expenseListContainer"></div>
+      </section>
+
+      <!-- ====================================================================
+           BOTTOM TAB 3: SYNC DATA (Standard Blob Downloads & File Inputs)
+           ==================================================================== -->
+      <section class="tab-view" id="tabSync">
+        <!-- 1. Trip Sync Card -->
+        <div class="card">
+          <h2 class="card-title">
+            <span>✈️ Trip Sync (Family iCloud)</span>
+            <span class="card-sub" id="syncTripNameSub">No active trip</span>
+          </h2>
+          <div class="safe-note">✓ Exports ONLY the active trip — Personal expenses stay private</div>
+          <p class="sync-desc">
+            Export your active trip JSON to your shared iCloud Drive folder, or select multiple family members' trip JSON files at once to Smart Merge without duplicates.
+          </p>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary" id="syncExportTripJsonBtn">Export Trip (JSON)</button>
+            <button type="button" class="btn btn-secondary" id="syncExportTripCsvBtn">Export Trip (CSV)</button>
+          </div>
+          <button type="button" class="btn btn-emerald btn-full" id="syncSmartMergeBtn">🔄 Smart Merge Trip JSON</button>
+        </div>
+
+        <!-- 2. Personal Sync Card -->
+        <div class="card">
+          <h2 class="card-title">
+            <span>🔒 Personal Expenses Sync</span>
+            <span class="card-sub" id="syncPersonalSub">Selected Month</span>
+          </h2>
+          <p class="sync-desc">
+            Export your personal expenses for the selected month or all time, or merge a personal JSON backup without duplicates.
+          </p>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary" id="syncExportPersonalMonthJsonBtn">Month (JSON)</button>
+            <button type="button" class="btn btn-secondary" id="syncExportPersonalAllJsonBtn">All Personal (JSON)</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="syncExportPersonalCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-secondary" id="syncMergePersonalBtn">Merge Personal JSON</button>
+          </div>
+        </div>
+
+        <!-- 3. Full Device Backup Card -->
+        <div class="card">
+          <h2 class="card-title">
+            <span>💾 Full Device Backup</span>
+            <span class="card-sub">Migration &amp; Safety</span>
+          </h2>
+          <p class="sync-desc">
+            Save a complete backup of all Trips, Personal expenses, Family members, and Settings before switching phones or clearing Safari data.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="syncFullBackupBtn">Export Full Backup</button>
+            <button type="button" class="btn btn-danger" id="syncFullRestoreBtn">Restore Backup</button>
+          </div>
+        </div>
       </section>
     </main>
 
     <!-- FLOATING "+" BUTTON -->
     <button type="button" class="fab-btn" id="fabAddBtn" aria-label="Add Expense">+</button>
+
+    <!-- FIXED 3-TAB BOTTOM BAR -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-tab active" id="navDashboardBtn">
+        <span class="nav-tab-icon">📊</span>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="nav-tab" id="navExpensesBtn">
+        <span class="nav-tab-icon">🧾</span>
+        <span>Expenses</span>
+      </button>
+      <button type="button" class="nav-tab" id="navSyncBtn">
+        <span class="nav-tab-icon">🔄</span>
+        <span>Sync Data</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- HIDDEN FILE INPUTS -->
+  <!-- HIDDEN STANDARD FILE INPUTS -->
   <input type="file" id="smartMergeFileInput" multiple accept=".json,application/json" style="display:none;" />
   <input type="file" id="mergePersonalFileInput" accept=".json,application/json" style="display:none;" />
   <input type="file" id="fullRestoreFileInput" accept=".json,application/json" style="display:none;" />
@@ -1333,17 +1416,16 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 3: SETTINGS & SCOPED EXPORT / BACKUP HUB
+       MODAL 3: SETTINGS
        ======================================================================== -->
   <div class="modal-overlay" id="settingsModal">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3 class="sheet-title">Settings &amp; Backup</h3>
+        <h3 class="sheet-title">Settings</h3>
         <button type="button" class="circle-btn" id="closeSettingsModalBtn" aria-label="Close">✕</button>
       </div>
 
-      <!-- Profile -->
       <div class="form-group">
         <label class="form-label" for="setMyNameInput">My Name (Stamps new trip entries)</label>
         <div class="inline-row">
@@ -1352,7 +1434,6 @@
         </div>
       </div>
 
-      <!-- Preferences -->
       <div class="form-grid-2">
         <div class="form-group">
           <label class="form-label" for="setCurrencyInput">Currency</label>
@@ -1365,7 +1446,7 @@
       </div>
 
       <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-elevated);padding:10px 12px;border-radius:12px;border:1px solid var(--border);">
-        <span style="font-size:14px;font-weight:700;">Theme Mode</span>
+        <span style="font-size:14px;font-weight:700;">Theme</span>
         <div style="display:flex;gap:6px;">
           <button type="button" class="pill-btn" id="themeDarkBtn">🌙 Dark</button>
           <button type="button" class="pill-btn" id="themeLightBtn">☀️ Light</button>
@@ -1374,7 +1455,6 @@
 
       <button type="button" class="btn btn-primary btn-full" id="saveSettingsBtn">Save Settings</button>
 
-      <!-- Manage Family Members -->
       <div class="settings-section">
         <h4 class="settings-section-title">Manage Family Members</h4>
         <div class="chip-grid" id="settingsMemberChips" style="margin-bottom:10px;"></div>
@@ -1384,41 +1464,8 @@
         </div>
       </div>
 
-      <!-- Sample Data -->
       <div class="settings-section">
         <button type="button" class="btn btn-secondary btn-full" id="loadSampleTripBtn">✨ Load Sample Trip (Demo)</button>
-      </div>
-
-      <!-- Scoped Export & Backup Hub -->
-      <div class="settings-section">
-        <h4 class="settings-section-title">1. Share Current Trip (iCloud Drive)</h4>
-        <div class="safe-note">✓ Trip-only export — Personal expenses are never included</div>
-        <div class="btn-row" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-primary" id="exportTripJsonBtn">Export Trip JSON</button>
-          <button type="button" class="btn btn-secondary" id="exportTripCsvBtn">Export Trip CSV</button>
-        </div>
-        <button type="button" class="btn btn-emerald btn-full" id="settingsSmartMergeBtn">🔄 Smart Merge Family Trip Files</button>
-      </div>
-
-      <div class="settings-section">
-        <h4 class="settings-section-title">2. Personal Expenses Export &amp; Merge</h4>
-        <div class="btn-row" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-secondary" id="exportPersonalMonthJsonBtn">Month JSON</button>
-          <button type="button" class="btn btn-secondary" id="exportPersonalMonthCsvBtn">Month CSV</button>
-        </div>
-        <div class="btn-row" style="margin-bottom:8px;">
-          <button type="button" class="btn btn-secondary" id="exportPersonalAllJsonBtn">All Personal JSON</button>
-          <button type="button" class="btn btn-secondary" id="exportPersonalAllCsvBtn">All Personal CSV</button>
-        </div>
-        <button type="button" class="btn btn-secondary btn-full" id="mergePersonalBtn">Merge Personal JSON Backup</button>
-      </div>
-
-      <div class="settings-section">
-        <h4 class="settings-section-title">3. Full Device Backup &amp; Restore</h4>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" id="fullBackupBtn">Full Backup JSON</button>
-          <button type="button" class="btn btn-secondary" id="fullRestoreBtn">Restore Backup</button>
-        </div>
       </div>
     </div>
   </div>
@@ -1442,40 +1489,57 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       'use strict';
 
       /* ========================================================================
          1. CONSTANTS & CATEGORIES ("Other" ALWAYS LAST)
          ======================================================================== */
-      const STORAGE_KEY = 'tripledger_v5';
-      const LEGACY_KEYS = ['tripledger_dark_v4', 'tripledger_v2', 'tripledger_data'];
+      const STORAGE_KEY = 'tripledger_data_v1';
+      const LEGACY_KEYS = [
+        'tripledger_data',
+        'tripledger_v1',
+        'tripledger_v2',
+        'tripledger_v3',
+        'tripledger_dark_v4',
+        'tripledger_v5',
+        'tripLedgerData',
+        'tripLedgerState'
+      ];
 
       const PERSONAL_CATEGORIES = [
         { id: 'Groceries', emoji: '🛒', color: '#10B981' },
         { id: 'Milk', emoji: '🥛', color: '#38BDF8' },
         { id: 'Flowers', emoji: '🌸', color: '#F472B6' },
         { id: 'Dining', emoji: '🍽️', color: '#F43F5E' },
-        { id: 'Fuel & Travel', emoji: '⛽', color: '#F59E0B' },
-        { id: 'Bills', emoji: '💡', color: '#06B6D4' },
+        { id: 'Fuel', emoji: '⛽', color: '#F59E0B' },
+        { id: 'Transport', emoji: '🚗', color: '#3B82F6' },
+        { id: 'Bills', emoji: '🏠', color: '#06B6D4' },
         { id: 'Shopping', emoji: '🛍️', color: '#EC4899' },
-        { id: 'Medical', emoji: '💊', color: '#14B8A6' },
-        { id: 'Kids & School', emoji: '🧸', color: '#8B5CF6' },
+        { id: 'Health', emoji: '🏥', color: '#14B8A6' },
+        { id: 'Leisure', emoji: '🎬', color: '#A855F7' },
         { id: 'Other', emoji: '📌', color: '#6366F1' }
       ];
 
       const TRIP_CATEGORIES = [
         { id: 'Fuel', emoji: '⛽', color: '#F59E0B' },
-        { id: 'Tolls & FASTag', emoji: '🛣️', color: '#06B6D4' },
+        { id: 'Tolls', emoji: '🛣️', color: '#06B6D4' },
         { id: 'Stay', emoji: '🏨', color: '#8B5CF6' },
         { id: 'Food', emoji: '🍽️', color: '#F43F5E' },
         { id: 'Milk', emoji: '🥛', color: '#38BDF8' },
         { id: 'Flowers', emoji: '🌸', color: '#F472B6' },
-        { id: 'Sightseeing', emoji: '🗺️', color: '#10B981' },
+        { id: 'Activities', emoji: '🎟️', color: '#10B981' },
         { id: 'Shopping', emoji: '🛍️', color: '#EC4899' },
-        { id: 'Medical', emoji: '💊', color: '#14B8A6' },
+        { id: 'Local Travel', emoji: '🚗', color: '#3B82F6' },
         { id: 'Other', emoji: '📌', color: '#6366F1' }
       ];
+
+      const LEGACY_CAT_META = {
+        'Tolls / FASTag': { id: 'Tolls / FASTag', emoji: '🛣️', color: '#06B6D4' },
+        'Sightseeing': { id: 'Sightseeing', emoji: '🎟️', color: '#10B981' },
+        'Entertainment': { id: 'Entertainment', emoji: '🎬', color: '#A855F7' },
+        'Home': { id: 'Home', emoji: '🏠', color: '#8B5CF6' }
+      };
 
       const PAYMENT_MODES = ['UPI', 'Card', 'Cash', 'FASTag'];
       const MEMBER_COLORS = ['#10B981', '#6366F1', '#06B6D4', '#F59E0B', '#F43F5E', '#8B5CF6'];
@@ -1483,14 +1547,14 @@
       const $id = (id) => document.getElementById(id);
 
       /* ========================================================================
-         2. STATE & DEFENSIVE MIGRATION
+         2. STATE & SAFE MIGRATION
          ======================================================================== */
       let state = {
         myName: '',
         currency: '₹',
         theme: 'dark',
         personalBudget: 0,
-        activeTab: 'personal',
+        activeWorkspace: 'personal',
         activeTripId: null,
         familyMembers: [],
         trips: [],
@@ -1499,15 +1563,15 @@
 
       const now = new Date();
       let ui = {
+        activeBottomTab: 'dashboard',
         personalYear: now.getFullYear(),
         personalMonth: now.getMonth(),
         personalAllTime: false,
-        personalSearch: '',
-        personalFilterCat: 'All',
-        personalActiveDonut: null,
-        tripSearch: '',
-        tripFilterPaidBy: 'All',
-        tripActiveDonut: null,
+        searchQuery: '',
+        filterCategory: 'All',
+        filterPayment: 'All',
+        filterPaidBy: 'All',
+        activeDonutCat: null,
         formCategory: 'Groceries',
         formPayment: 'UPI',
         formPaidBy: '',
@@ -1551,12 +1615,12 @@
       function migrateState(parsed) {
         const s = parsed || {};
         const nested = s.settings || {};
-        const next = {
+        return {
           myName: String(s.myName || nested.myName || ''),
           currency: String(s.currency || nested.currency || '₹') || '₹',
           theme: (s.theme || nested.theme) === 'light' ? 'light' : 'dark',
           personalBudget: Number(s.personalBudget || nested.personalMonthlyBudget || 0) || 0,
-          activeTab: 'personal',
+          activeWorkspace: 'personal',
           activeTripId: s.activeTripId || null,
           familyMembers: Array.isArray(s.familyMembers)
             ? s.familyMembers.slice()
@@ -1577,7 +1641,6 @@
             ? s.personalExpenses.map((e) => normalizeExpense(e, ''))
             : []
         };
-        return next;
       }
 
       function loadState() {
@@ -1628,8 +1691,11 @@
       }
 
       function getCatMeta(catId) {
+        const baseId = String(catId || 'Other').startsWith('Other · ') ? 'Other' : (catId || 'Other');
         const all = PERSONAL_CATEGORIES.concat(TRIP_CATEGORIES);
-        return all.find((c) => c.id === catId) || { id: catId || 'Other', emoji: '📌', color: '#64748B' };
+        return all.find((c) => c.id === baseId)
+          || LEGACY_CAT_META[baseId]
+          || { id: catId || 'Other', emoji: '📌', color: '#6366F1' };
       }
 
       function getScopedPersonalExpenses() {
@@ -1638,12 +1704,18 @@
         return state.personalExpenses.filter((e) => (e.date || '').startsWith(prefix));
       }
 
-      /* ========================================================================
-         3. FORMATTERS & HELPERS
-         ======================================================================== */
-      function sym() {
-        return state.currency || '₹';
+      function getCurrentWorkspaceExpenses() {
+        if (state.activeWorkspace === 'trips') {
+          const t = getActiveTrip();
+          return t && Array.isArray(t.expenses) ? t.expenses : [];
+        }
+        return getScopedPersonalExpenses();
       }
+
+      /* ========================================================================
+         3. FORMATTERS & UI HELPERS
+         ======================================================================== */
+      function sym() { return state.currency || '₹'; }
 
       function fmtMoney(val) {
         const n = Number(val) || 0;
@@ -1715,139 +1787,283 @@
       }
 
       /* ========================================================================
-         4. SHARED CHART & LIST RENDERERS
+         4. RENDERERS (SUB-BARS, DASHBOARD, EXPENSES, SYNC DATA)
          ======================================================================== */
-      function renderDonut(containerId, subId, expenses, activeCat) {
-        const body = $id(containerId);
-        const sub = $id(subId);
+      function renderSubBars() {
+        const isTrips = state.activeWorkspace === 'trips';
+        $id('personalSubBar').style.display = isTrips ? 'none' : 'flex';
+        $id('tripsSubBar').style.display = isTrips ? 'flex' : 'none';
+
+        const mDate = new Date(ui.personalYear, ui.personalMonth, 1);
+        const monthLabel = mDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+        $id('personalMonthTitle').textContent = ui.personalAllTime ? 'All Time' : monthLabel;
+        $id('allTimeToggleBtn').classList.toggle('active', ui.personalAllTime);
+
+        const sel = $id('tripSelect');
+        const hasTrips = state.trips.length > 0;
+        if (hasTrips) {
+          sel.disabled = false;
+          sel.innerHTML = state.trips.map((t) =>
+            `<option value="${esc(t.id)}" ${t.id === state.activeTripId ? 'selected' : ''}>${esc(t.name)}</option>`
+          ).join('');
+        } else {
+          sel.disabled = true;
+          sel.innerHTML = '<option value="">No trips yet — tap + New</option>';
+        }
+        $id('editTripBtn').style.display = hasTrips ? 'inline-flex' : 'none';
+        $id('deleteTripBtn').style.display = hasTrips ? 'inline-flex' : 'none';
+      }
+
+      function renderDashboard() {
+        const isTrips = state.activeWorkspace === 'trips';
+        const expenses = getCurrentWorkspaceExpenses();
         const total = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        const days = new Set(expenses.map((e) => e.date).filter(Boolean)).size;
+        const avg = days > 0 ? total / days : 0;
 
-        if (!expenses.length) {
-          sub.textContent = '';
-          body.innerHTML = `<div class="empty-box">No expenses yet. Tap + to add one.</div>`;
-          return;
+        if (isTrips) {
+          const trip = getActiveTrip();
+          $id('heroEyebrow').textContent = trip ? `${trip.name} · Total Spend` : 'No Active Trip';
+        } else {
+          const mDate = new Date(ui.personalYear, ui.personalMonth, 1);
+          const monthLabel = mDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+          $id('heroEyebrow').textContent = ui.personalAllTime ? 'Personal · All Time' : `Personal · ${monthLabel}`;
         }
 
-        const map = {};
-        expenses.forEach((e) => {
-          const c = e.category || 'Other';
-          map[c] = (map[c] || 0) + Number(e.amount || 0);
-        });
-        const sorted = Object.keys(map)
-          .map((k) => ({ id: k, amount: map[k], meta: getCatMeta(k) }))
-          .sort((a, b) => b.amount - a.amount);
+        $id('heroTotal').textContent = fmtMoney(total);
+        $id('heroCount').textContent = String(expenses.length);
+        $id('heroAvg').textContent = fmtMoney(avg);
 
-        sub.textContent = `${sorted.length} categories`;
-
-        const r = 48;
-        const circ = 2 * Math.PI * r;
-        let offset = 0;
-        const segs = sorted.map((item) => {
-          const frac = total > 0 ? item.amount / total : 0;
-          const dash = frac * circ;
-          const opacity = activeCat && activeCat !== item.id ? '0.28' : '1';
-          const circle = `<circle cx="71" cy="71" r="${r}" fill="none" stroke="${item.meta.color}" stroke-opacity="${opacity}" stroke-width="18" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 71 71)" />`;
-          offset += dash;
-          return circle;
-        }).join('');
-
-        const activeItem = sorted.find((x) => x.id === activeCat);
-        const centerLbl = activeItem ? activeItem.id : 'Total';
-        const centerVal = activeItem ? fmtCompact(activeItem.amount) : fmtCompact(total);
-
-        const legend = sorted.map((item) => {
-          const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
-          return `
-            <div class="legend-row ${activeCat === item.id ? 'active' : ''}" data-donut-cat="${esc(item.id)}">
-              <div class="legend-left">
-                <span class="dot" style="background:${item.meta.color};"></span>
-                <span class="legend-name">${item.meta.emoji} ${esc(item.id)}</span>
-              </div>
-              <div class="legend-right">${fmtMoney(item.amount)} <span class="hbar-pct">${pct}%</span></div>
-            </div>`;
-        }).join('');
-
-        body.innerHTML = `
-          <div class="donut-layout">
-            <div class="donut-wrap">
-              <svg width="142" height="142" viewBox="0 0 142 142">${segs}</svg>
-              <div class="donut-center">
-                <span class="donut-center-lbl">${esc(centerLbl)}</span>
-                <span class="donut-center-val">${centerVal}</span>
-              </div>
-            </div>
-            <div class="donut-legend">${legend}</div>
-          </div>`;
-      }
-
-      function renderDailyTrend(containerId, expenses) {
-        const body = $id(containerId);
-        if (!expenses.length) {
-          body.innerHTML = `<div class="empty-box">Daily spending bars will appear here.</div>`;
-          return;
+        // Budget Progress Bar
+        const bBox = $id('heroBudgetBox');
+        let budget = 0;
+        let budgetLabel = 'Budget';
+        if (isTrips) {
+          const t = getActiveTrip();
+          budget = t ? Number(t.budget || 0) : 0;
+          budgetLabel = 'Trip Budget';
+        } else if (!ui.personalAllTime) {
+          budget = Number(state.personalBudget || 0);
+          budgetLabel = 'Monthly Budget';
         }
-        const byDay = {};
-        expenses.forEach((e) => {
-          const d = e.date || todayISO();
-          byDay[d] = (byDay[d] || 0) + Number(e.amount || 0);
-        });
-        const sortedDays = Object.keys(byDay).sort().slice(-14);
-        const maxVal = Math.max(...sortedDays.map((d) => byDay[d]), 1);
 
-        const cols = sortedDays.map((d) => {
-          const val = byDay[d];
-          const hPct = Math.max(Math.round((val / maxVal) * 100), 6);
-          return `
-            <div class="vbar-col" data-bar-day="${d}" data-bar-val="${val}">
-              <div class="vbar-amt">${fmtCompact(val)}</div>
-              <div class="vbar-track"><div class="vbar-fill" style="height:${hPct}%;"></div></div>
-              <div class="vbar-date">${fmtShortDay(d)}</div>
-            </div>`;
-        }).join('');
-
-        body.innerHTML = `<div class="vbar-chart">${cols}</div>`;
-      }
-
-      function renderPaymentBars(containerId, expenses) {
-        const body = $id(containerId);
-        const total = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-        if (!expenses.length) {
-          body.innerHTML = `<div class="empty-box">No payment data yet.</div>`;
-          return;
+        if (budget > 0) {
+          const pct = Math.round((total / budget) * 100);
+          bBox.style.display = 'block';
+          $id('heroBudgetText').textContent = `${budgetLabel}: ${fmtMoney(budget)}`;
+          $id('heroBudgetPct').textContent = `${pct}% used`;
+          const fill = $id('heroBudgetFill');
+          fill.style.width = Math.min(pct, 100) + '%';
+          fill.className = 'budget-fill' + (pct > 100 ? ' over' : pct >= 80 ? ' warn' : '');
+        } else {
+          bBox.style.display = 'none';
         }
-        const map = {};
-        expenses.forEach((e) => {
-          const p = e.paymentMode || 'UPI';
-          map[p] = (map[p] || 0) + Number(e.amount || 0);
-        });
-        const sorted = Object.keys(map).map((k) => ({ mode: k, amount: map[k] })).sort((a, b) => b.amount - a.amount);
-        const colors = { UPI: '#10B981', Card: '#6366F1', Cash: '#F59E0B', FASTag: '#06B6D4' };
 
-        body.innerHTML = sorted.map((item) => {
-          const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
-          const col = colors[item.mode] || '#8B5CF6';
-          return `
-            <div class="hbar-item">
-              <div class="hbar-head">
-                <span class="hbar-name"><span class="dot" style="background:${col};"></span>${esc(item.mode)}</span>
-                <span class="hbar-val">${fmtMoney(item.amount)}<span class="hbar-pct">${pct}%</span></span>
+        // Trips Mode ONLY: Purely Informational Spent By Summary
+        const spentCard = $id('spentByCard');
+        if (isTrips) {
+          spentCard.style.display = 'block';
+          const spentBody = $id('spentByBody');
+          if (!expenses.length) {
+            spentBody.innerHTML = `<div class="empty-box">Add or merge trip expenses to see who spent what.</div>`;
+          } else {
+            const map = {};
+            expenses.forEach((e) => {
+              const name = (e.paidBy && e.paidBy.trim()) ? e.paidBy.trim() : 'Unassigned';
+              map[name] = (map[name] || 0) + Number(e.amount || 0);
+            });
+            const sorted = Object.keys(map).map((k) => ({ name: k, amount: map[k] })).sort((a, b) => b.amount - a.amount);
+            spentBody.innerHTML = sorted.map((item, idx) => {
+              const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
+              const color = MEMBER_COLORS[idx % MEMBER_COLORS.length];
+              return `
+                <div class="hbar-item">
+                  <div class="hbar-head">
+                    <span class="hbar-name"><span class="dot" style="background:${color};"></span>${esc(item.name)}</span>
+                    <span class="hbar-val">${fmtMoney(item.amount)}<span class="hbar-pct">${pct}%</span></span>
+                  </div>
+                  <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${color};"></div></div>
+                </div>`;
+            }).join('');
+          }
+        } else {
+          spentCard.style.display = 'none';
+        }
+
+        // Category Donut Chart
+        const donutBody = $id('donutBody');
+        const donutSub = $id('donutSub');
+        if (!expenses.length || total <= 0) {
+          donutSub.textContent = '';
+          donutBody.innerHTML = `<div class="empty-box">No expenses yet. Tap + to add one.</div>`;
+        } else {
+          const map = {};
+          expenses.forEach((e) => {
+            const c = (e.category === 'Other' && e.customCategory)
+              ? `Other · ${e.customCategory}`
+              : (e.category || 'Other');
+            map[c] = (map[c] || 0) + Number(e.amount || 0);
+          });
+          const sorted = Object.keys(map).map((k) => ({ id: k, amount: map[k], meta: getCatMeta(k) })).sort((a, b) => b.amount - a.amount);
+          donutSub.textContent = `${sorted.length} ${sorted.length === 1 ? 'category' : 'categories'}`;
+
+          const r = 48;
+          const circ = 2 * Math.PI * r;
+          let offset = 0;
+          const segs = sorted.map((item) => {
+            const frac = total > 0 ? Math.max(0, Math.min(1, item.amount / total)) : 0;
+            const dash = frac * circ;
+            const opacity = ui.activeDonutCat && ui.activeDonutCat !== item.id ? '0.28' : '1';
+            const circle = `<circle cx="71" cy="71" r="${r}" fill="none" stroke="${item.meta.color}" stroke-opacity="${opacity}" stroke-width="18" stroke-dasharray="${dash} ${Math.max(0, circ - dash)}" stroke-dashoffset="${-offset}" transform="rotate(-90 71 71)" />`;
+            offset += dash;
+            return circle;
+          }).join('');
+
+          const activeItem = sorted.find((x) => x.id === ui.activeDonutCat);
+          const centerLbl = activeItem ? activeItem.id : 'Total';
+          const centerVal = activeItem ? fmtCompact(activeItem.amount) : fmtCompact(total);
+
+          const legend = sorted.map((item) => {
+            const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
+            return `
+              <div class="legend-row ${ui.activeDonutCat === item.id ? 'active' : ''}" data-donut-cat="${esc(item.id)}">
+                <div class="legend-left">
+                  <span class="dot" style="background:${item.meta.color};"></span>
+                  <span class="legend-name">${item.meta.emoji} ${esc(item.id)}</span>
+                </div>
+                <div class="legend-right">${fmtMoney(item.amount)} <span class="hbar-pct">${pct}%</span></div>
+              </div>`;
+          }).join('');
+
+          donutBody.innerHTML = `
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg width="142" height="142" viewBox="0 0 142 142">${segs}</svg>
+                <div class="donut-center">
+                  <span class="donut-center-lbl">${esc(centerLbl)}</span>
+                  <span class="donut-center-val">${centerVal}</span>
+                </div>
               </div>
-              <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${col};"></div></div>
+              <div class="donut-legend">${legend}</div>
             </div>`;
-        }).join('');
+        }
+
+        // Daily Spending Trend
+        const trendBody = $id('trendBody');
+        if (!expenses.length) {
+          trendBody.innerHTML = `<div class="empty-box">Daily spending bars will appear here.</div>`;
+        } else {
+          const byDay = {};
+          expenses.forEach((e) => {
+            const d = e.date || todayISO();
+            byDay[d] = (byDay[d] || 0) + Number(e.amount || 0);
+          });
+          const sortedDays = Object.keys(byDay).sort().slice(-14);
+          const maxVal = Math.max(...sortedDays.map((d) => byDay[d]), 1);
+          const cols = sortedDays.map((d) => {
+            const val = byDay[d];
+            const hPct = Math.max(Math.round((val / maxVal) * 100), 6);
+            return `
+              <div class="vbar-col" data-bar-day="${d}" data-bar-val="${val}">
+                <div class="vbar-amt">${fmtCompact(val)}</div>
+                <div class="vbar-track"><div class="vbar-fill" style="height:${hPct}%;"></div></div>
+                <div class="vbar-date">${fmtShortDay(d)}</div>
+              </div>`;
+          }).join('');
+          trendBody.innerHTML = `<div class="vbar-chart">${cols}</div>`;
+        }
+
+        // Payment Modes
+        const payBody = $id('paymentBody');
+        if (!expenses.length) {
+          payBody.innerHTML = `<div class="empty-box">No payment data yet.</div>`;
+        } else {
+          const map = {};
+          expenses.forEach((e) => {
+            const p = e.paymentMode || 'UPI';
+            map[p] = (map[p] || 0) + Number(e.amount || 0);
+          });
+          const sorted = Object.keys(map).map((k) => ({ mode: k, amount: map[k] })).sort((a, b) => b.amount - a.amount);
+          const colors = { UPI: '#10B981', Card: '#6366F1', Cash: '#F59E0B', FASTag: '#06B6D4' };
+          payBody.innerHTML = sorted.map((item) => {
+            const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
+            const col = colors[item.mode] || '#8B5CF6';
+            return `
+              <div class="hbar-item">
+                <div class="hbar-head">
+                  <span class="hbar-name"><span class="dot" style="background:${col};"></span>${esc(item.mode)}</span>
+                  <span class="hbar-val">${fmtMoney(item.amount)}<span class="hbar-pct">${pct}%</span></span>
+                </div>
+                <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${col};"></div></div>
+              </div>`;
+          }).join('');
+        }
       }
 
-      function renderExpenseGroups(containerId, list, showPaidBy) {
-        const body = $id(containerId);
+      function renderExpensesTab() {
+        const isTrips = state.activeWorkspace === 'trips';
+        const expenses = getCurrentWorkspaceExpenses();
+        const cats = isTrips ? TRIP_CATEGORIES : PERSONAL_CATEGORIES;
+
+        // Category dropdown
+        const catSel = $id('filterCategorySelect');
+        if (ui.filterCategory !== 'All' && !cats.some((c) => c.id === ui.filterCategory)) {
+          ui.filterCategory = 'All';
+        }
+        catSel.innerHTML = `<option value="All">All Categories</option>` +
+          cats.map((c) => `<option value="${esc(c.id)}" ${ui.filterCategory === c.id ? 'selected' : ''}>${c.emoji} ${esc(c.id)}</option>`).join('');
+
+        $id('filterPaymentSelect').value = ui.filterPayment;
+
+        // Paid By chips (Trips only)
+        const paidStrip = $id('filterPaidByChips');
+        if (isTrips) {
+          paidStrip.style.display = 'flex';
+          const members = Array.from(new Set(expenses.map((e) => (e.paidBy || '').trim()).filter(Boolean))).sort();
+          if (ui.filterPaidBy !== 'All' && !members.includes(ui.filterPaidBy)) {
+            ui.filterPaidBy = 'All';
+          }
+          paidStrip.innerHTML =
+            `<button type="button" class="filter-chip ${ui.filterPaidBy === 'All' ? 'active' : ''}" data-fpaid="All">Everyone</button>` +
+            members.map((m) =>
+              `<button type="button" class="filter-chip ${ui.filterPaidBy === m ? 'active' : ''}" data-fpaid="${esc(m)}">👤 ${esc(m)}</button>`
+            ).join('');
+        } else {
+          paidStrip.style.display = 'none';
+        }
+
+        // Filter expenses
+        let list = expenses.slice();
+        if (ui.filterCategory !== 'All') {
+          list = list.filter((e) => e.category === ui.filterCategory);
+        }
+        if (ui.filterPayment !== 'All') {
+          list = list.filter((e) => (e.paymentMode || 'UPI') === ui.filterPayment);
+        }
+        if (isTrips && ui.filterPaidBy !== 'All') {
+          list = list.filter((e) => (e.paidBy || '').trim() === ui.filterPaidBy);
+        }
+        if (ui.searchQuery.trim()) {
+          const q = ui.searchQuery.trim().toLowerCase();
+          list = list.filter((e) =>
+            (e.notes || '').toLowerCase().includes(q) ||
+            (e.category || '').toLowerCase().includes(q) ||
+            (e.customCategory || '').toLowerCase().includes(q) ||
+            (e.paymentMode || '').toLowerCase().includes(q) ||
+            (e.paidBy || '').toLowerCase().includes(q) ||
+            String(e.amount).includes(q)
+          );
+        }
+
+        const container = $id('expenseListContainer');
         if (!list.length) {
-          body.innerHTML = `<div class="card empty-box">No expenses found. Tap + to add an entry.</div>`;
+          container.innerHTML = `<div class="card empty-box">No matching expenses found. Tap + to add one.</div>`;
           return;
         }
 
-        const sorted = list.slice().sort((a, b) =>
+        const sorted = list.sort((a, b) =>
           (b.date || '').localeCompare(a.date || '') || (b.updatedAt || '').localeCompare(a.updatedAt || '')
         );
-
         const groups = {};
         sorted.forEach((e) => {
           const d = e.date || 'No Date';
@@ -1855,7 +2071,7 @@
           groups[d].push(e);
         });
 
-        body.innerHTML = Object.keys(groups).map((dKey) => {
+        container.innerHTML = Object.keys(groups).map((dKey) => {
           const items = groups[dKey];
           const daySum = items.reduce((s, e) => s + Number(e.amount || 0), 0);
           const rows = items.map((e) => {
@@ -1870,7 +2086,7 @@
                   <div class="exp-title">${esc(e.notes || catDisplay)}</div>
                   <div class="exp-meta">
                     <span class="badge">${esc(e.paymentMode || 'UPI')}</span>
-                    ${showPaidBy && e.paidBy ? `<span class="badge badge-accent">${esc(e.paidBy)}</span>` : ''}
+                    ${isTrips && e.paidBy ? `<span class="badge badge-accent">${esc(e.paidBy)}</span>` : ''}
                     ${e.notes ? `<span>${esc(catDisplay)}</span>` : ''}
                   </div>
                 </div>
@@ -1889,189 +2105,46 @@
         }).join('');
       }
 
-      /* ========================================================================
-         5. WORKSPACE RENDERERS
-         ======================================================================== */
-      function renderPersonalWorkspace() {
+      function renderSyncTab() {
+        const trip = getActiveTrip();
+        $id('syncTripNameSub').textContent = trip ? trip.name : 'No active trip';
         const mDate = new Date(ui.personalYear, ui.personalMonth, 1);
         const monthLabel = mDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
-        $id('personalMonthTitle').textContent = ui.personalAllTime ? 'All Time' : monthLabel;
-        $id('allTimeToggleBtn').classList.toggle('active', ui.personalAllTime);
-
-        const expenses = getScopedPersonalExpenses();
-        const total = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-        const days = new Set(expenses.map((e) => e.date).filter(Boolean)).size;
-        const avg = days > 0 ? total / days : 0;
-
-        $id('personalHeroEyebrow').textContent = ui.personalAllTime ? 'Personal · All Time' : `Personal · ${monthLabel}`;
-        $id('personalHeroTotal').textContent = fmtMoney(total);
-        $id('personalHeroCount').textContent = String(expenses.length);
-        $id('personalHeroAvg').textContent = fmtMoney(avg);
-
-        const bBox = $id('personalBudgetBox');
-        if (!ui.personalAllTime && state.personalBudget > 0) {
-          const pct = Math.round((total / state.personalBudget) * 100);
-          bBox.style.display = 'block';
-          $id('personalBudgetText').textContent = `Monthly Budget: ${fmtMoney(state.personalBudget)}`;
-          $id('personalBudgetPct').textContent = `${pct}% used`;
-          const fill = $id('personalBudgetFill');
-          fill.style.width = Math.min(pct, 100) + '%';
-          fill.className = 'budget-fill' + (pct > 100 ? ' over' : pct >= 80 ? ' warn' : '');
-        } else {
-          bBox.style.display = 'none';
-        }
-
-        renderDonut('personalDonutBody', 'personalCatSub', expenses, ui.personalActiveDonut);
-        renderDailyTrend('personalTrendBody', expenses);
-        renderPaymentBars('personalPaymentBody', expenses);
-
-        $id('personalFilterCatChips').innerHTML =
-          `<button type="button" class="filter-chip ${ui.personalFilterCat === 'All' ? 'active' : ''}" data-pcat="All">All</button>` +
-          PERSONAL_CATEGORIES.map((c) =>
-            `<button type="button" class="filter-chip ${ui.personalFilterCat === c.id ? 'active' : ''}" data-pcat="${esc(c.id)}">${c.emoji} ${esc(c.id)}</button>`
-          ).join('');
-
-        let filtered = expenses.slice();
-        if (ui.personalFilterCat !== 'All') {
-          filtered = filtered.filter((e) => e.category === ui.personalFilterCat);
-        }
-        if (ui.personalSearch.trim()) {
-          const q = ui.personalSearch.trim().toLowerCase();
-          filtered = filtered.filter((e) =>
-            (e.notes || '').toLowerCase().includes(q) ||
-            (e.customCategory || '').toLowerCase().includes(q) ||
-            (e.category || '').toLowerCase().includes(q) ||
-            String(e.amount).includes(q)
-          );
-        }
-        renderExpenseGroups('personalExpenseList', filtered, false);
-      }
-
-      function renderTripsWorkspace() {
-        const sel = $id('tripSelect');
-        const hasTrips = state.trips.length > 0;
-        if (hasTrips) {
-          sel.disabled = false;
-          sel.innerHTML = state.trips.map((t) =>
-            `<option value="${esc(t.id)}" ${t.id === state.activeTripId ? 'selected' : ''}>${esc(t.name)}</option>`
-          ).join('');
-        } else {
-          sel.disabled = true;
-          sel.innerHTML = '<option value="">No trips yet — tap + New</option>';
-        }
-        $id('editTripBtn').style.display = hasTrips ? 'inline-flex' : 'none';
-        $id('deleteTripBtn').style.display = hasTrips ? 'inline-flex' : 'none';
-
-        const activeTrip = getActiveTrip();
-        const expenses = activeTrip && Array.isArray(activeTrip.expenses) ? activeTrip.expenses : [];
-        const total = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-        const days = new Set(expenses.map((e) => e.date).filter(Boolean)).size;
-        const avg = days > 0 ? total / days : 0;
-
-        $id('tripHeroEyebrow').textContent = activeTrip ? `${activeTrip.name} · Total Spend` : 'No Active Trip';
-        $id('tripHeroTotal').textContent = fmtMoney(total);
-        $id('tripHeroCount').textContent = String(expenses.length);
-        $id('tripHeroAvg').textContent = fmtMoney(avg);
-
-        const bBox = $id('tripBudgetBox');
-        if (activeTrip && Number(activeTrip.budget) > 0) {
-          const pct = Math.round((total / activeTrip.budget) * 100);
-          bBox.style.display = 'block';
-          $id('tripBudgetText').textContent = `Trip Budget: ${fmtMoney(activeTrip.budget)}`;
-          $id('tripBudgetPct').textContent = `${pct}% used`;
-          const fill = $id('tripBudgetFill');
-          fill.style.width = Math.min(pct, 100) + '%';
-          fill.className = 'budget-fill' + (pct > 100 ? ' over' : pct >= 80 ? ' warn' : '');
-        } else {
-          bBox.style.display = 'none';
-        }
-
-        // Purely informational Spent By
-        const spentBody = $id('tripSpentByBody');
-        if (!expenses.length) {
-          spentBody.innerHTML = `<div class="empty-box">Add or merge trip expenses to see who spent what.</div>`;
-        } else {
-          const map = {};
-          expenses.forEach((e) => {
-            const name = (e.paidBy && e.paidBy.trim()) ? e.paidBy.trim() : 'Unassigned';
-            map[name] = (map[name] || 0) + Number(e.amount || 0);
-          });
-          const sorted = Object.keys(map).map((k) => ({ name: k, amount: map[k] })).sort((a, b) => b.amount - a.amount);
-          spentBody.innerHTML = sorted.map((item, idx) => {
-            const pct = total > 0 ? Math.round((item.amount / total) * 100) : 0;
-            const color = MEMBER_COLORS[idx % MEMBER_COLORS.length];
-            return `
-              <div class="hbar-item">
-                <div class="hbar-head">
-                  <span class="hbar-name"><span class="dot" style="background:${color};"></span>${esc(item.name)}</span>
-                  <span class="hbar-val">${fmtMoney(item.amount)}<span class="hbar-pct">${pct}%</span></span>
-                </div>
-                <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${color};"></div></div>
-              </div>`;
-          }).join('');
-        }
-
-        renderDonut('tripDonutBody', 'tripCatSub', expenses, ui.tripActiveDonut);
-        renderDailyTrend('tripTrendBody', expenses);
-        renderPaymentBars('tripPaymentBody', expenses);
-
-        const members = Array.from(new Set(expenses.map((e) => (e.paidBy || '').trim()).filter(Boolean))).sort();
-        if (ui.tripFilterPaidBy !== 'All' && !members.includes(ui.tripFilterPaidBy)) {
-          ui.tripFilterPaidBy = 'All';
-        }
-        $id('tripFilterPaidByChips').innerHTML =
-          `<button type="button" class="filter-chip ${ui.tripFilterPaidBy === 'All' ? 'active' : ''}" data-tpaid="All">Everyone</button>` +
-          members.map((m) =>
-            `<button type="button" class="filter-chip ${ui.tripFilterPaidBy === m ? 'active' : ''}" data-tpaid="${esc(m)}">👤 ${esc(m)}</button>`
-          ).join('');
-
-        let filtered = expenses.slice();
-        if (ui.tripFilterPaidBy !== 'All') {
-          filtered = filtered.filter((e) => (e.paidBy || '').trim() === ui.tripFilterPaidBy);
-        }
-        if (ui.tripSearch.trim()) {
-          const q = ui.tripSearch.trim().toLowerCase();
-          filtered = filtered.filter((e) =>
-            (e.notes || '').toLowerCase().includes(q) ||
-            (e.customCategory || '').toLowerCase().includes(q) ||
-            (e.category || '').toLowerCase().includes(q) ||
-            (e.paidBy || '').toLowerCase().includes(q) ||
-            String(e.amount).includes(q)
-          );
-        }
-        renderExpenseGroups('tripExpenseList', filtered, true);
+        $id('syncPersonalSub').textContent = ui.personalAllTime ? 'All Time' : monthLabel;
       }
 
       function renderAll() {
-        try {
-          const isLight = state.theme === 'light';
-          document.body.classList.toggle('theme-light', isLight);
-          $id('metaThemeColor').setAttribute('content', isLight ? '#F2F4F8' : '#090D16');
+        const isLight = state.theme === 'light';
+        document.body.classList.toggle('theme-light', isLight);
+        $id('metaThemeColor').setAttribute('content', isLight ? '#F2F4F8' : '#090D16');
 
-          const isTrips = state.activeTab === 'trips';
-          document.body.classList.toggle('mode-trips', isTrips);
+        const isTrips = state.activeWorkspace === 'trips';
+        document.body.classList.toggle('mode-trips', isTrips);
+        $id('headerUserLabel').textContent = state.myName.trim() || 'Settings';
 
-          $id('headerUserLabel').textContent = state.myName.trim() || 'Settings';
-          $id('segPersonalBtn').classList.toggle('active', !isTrips);
-          $id('segTripsBtn').classList.toggle('active', isTrips);
-          $id('personalWorkspace').classList.toggle('active', !isTrips);
-          $id('tripsWorkspace').classList.toggle('active', isTrips);
+        $id('segPersonalBtn').classList.toggle('active', !isTrips);
+        $id('segTripsBtn').classList.toggle('active', isTrips);
 
-          if (isTrips) {
-            renderTripsWorkspace();
-          } else {
-            renderPersonalWorkspace();
-          }
-        } catch (err) {
-          console.error('renderAll error:', err);
-        }
+        // Bottom Tabs
+        $id('navDashboardBtn').classList.toggle('active', ui.activeBottomTab === 'dashboard');
+        $id('navExpensesBtn').classList.toggle('active', ui.activeBottomTab === 'expenses');
+        $id('navSyncBtn').classList.toggle('active', ui.activeBottomTab === 'sync');
+
+        $id('tabDashboard').classList.toggle('active', ui.activeBottomTab === 'dashboard');
+        $id('tabExpenses').classList.toggle('active', ui.activeBottomTab === 'expenses');
+        $id('tabSync').classList.toggle('active', ui.activeBottomTab === 'sync');
+
+        renderSubBars();
+        if (ui.activeBottomTab === 'dashboard') renderDashboard();
+        else if (ui.activeBottomTab === 'expenses') renderExpensesTab();
+        else renderSyncTab();
       }
 
       /* ========================================================================
-         6. MODAL RENDERERS (EXPENSE, TRIP, SETTINGS)
+         5. MODAL RENDERERS
          ======================================================================== */
       function renderExpenseModalChips() {
-        const isTrips = state.activeTab === 'trips';
+        const isTrips = state.activeWorkspace === 'trips';
         const cats = isTrips ? TRIP_CATEGORIES : PERSONAL_CATEGORIES;
 
         $id('expCategoryChips').innerHTML = cats.map((c) =>
@@ -2102,7 +2175,7 @@
       }
 
       function openExpenseModal(expId) {
-        const isTrips = state.activeTab === 'trips';
+        const isTrips = state.activeWorkspace === 'trips';
         if (isTrips && !getActiveTrip()) {
           showToast('Create a trip first');
           openTripModal(null);
@@ -2191,7 +2264,7 @@
       }
 
       /* ========================================================================
-         7. EXPORT, CSV, SMART MERGE & SAMPLE DATA
+         6. STANDARD BLOB EXPORT, CSV, SMART MERGE & SAMPLE DATA
          ======================================================================== */
       function safePart(s) {
         return String(s || 'User').trim().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'User';
@@ -2206,9 +2279,9 @@
         document.body.appendChild(a);
         a.click();
         setTimeout(() => {
-          document.body.removeChild(a);
+          if (a.parentNode) document.body.removeChild(a);
           URL.revokeObjectURL(url);
-        }, 250);
+        }, 10000);
       }
 
       function buildCSV(expenses, includePaidBy) {
@@ -2226,77 +2299,13 @@
         return '\uFEFF' + [head.join(','), ...rows].join('\n');
       }
 
-      function exportActiveTripJSON() {
-        const trip = getActiveTrip();
-        if (!trip) { showToast('No active trip to export'); return; }
-        const payload = {
-          exportType: 'trip',
-          version: 5,
-          exportedAt: new Date().toISOString(),
-          exportedBy: state.myName || 'User',
-          tripName: trip.name,
-          expenses: trip.expenses || []
-        };
-        downloadFile(JSON.stringify(payload, null, 2), `${safePart(trip.name)}_${safePart(state.myName)}.json`, 'application/json');
-        showToast('Exported Trip JSON (Personal data excluded)');
-      }
-
-      function exportActiveTripCSV() {
-        const trip = getActiveTrip();
-        if (!trip || !trip.expenses.length) { showToast('No trip expenses to export'); return; }
-        downloadFile(buildCSV(trip.expenses, true), `${safePart(trip.name)}_${safePart(state.myName)}.csv`, 'text/csv;charset=utf-8;');
-        showToast('Exported Trip CSV');
-      }
-
-      async function handleSmartMergeFiles(files) {
-        if (!files || !files.length) return;
-        const trip = getActiveTrip();
-        if (!trip) { showToast('Create a trip first'); return; }
-        if (!Array.isArray(trip.expenses)) trip.expenses = [];
-
-        let added = 0, updated = 0, skipped = 0, blocked = 0;
-        const readAsText = (file) => new Promise((resolve, reject) => {
+      function readFileAsText(file) {
+        return new Promise((resolve, reject) => {
           const r = new FileReader();
-          r.onload = () => resolve(r.result);
-          r.onerror = reject;
+          r.onload = () => resolve(String(r.result || ''));
+          r.onerror = () => reject(new Error('Could not read file'));
           r.readAsText(file);
         });
-
-        for (let i = 0; i < files.length; i++) {
-          try {
-            const data = JSON.parse(await readAsText(files[i]));
-            if (!data || data.exportType !== 'trip' || !Array.isArray(data.expenses)) {
-              blocked++;
-              continue;
-            }
-            data.expenses.forEach((raw) => {
-              if (!raw || !raw.id) return;
-              const inc = normalizeExpense(raw, data.exportedBy || 'Family');
-              if (inc.paidBy) addFamilyMember(inc.paidBy);
-              const idx = trip.expenses.findIndex((e) => e.id === inc.id);
-              if (idx === -1) {
-                trip.expenses.push(inc);
-                added++;
-              } else {
-                const incT = Date.parse(inc.updatedAt) || 0;
-                const locT = Date.parse(trip.expenses[idx].updatedAt) || 0;
-                if (incT > locT) {
-                  trip.expenses[idx] = inc;
-                  updated++;
-                } else {
-                  skipped++;
-                }
-              }
-            });
-          } catch (err) {
-            blocked++;
-          }
-        }
-
-        saveState();
-        renderAll();
-        const extra = blocked ? ` · ${blocked} non-trip file blocked` : '';
-        showToast(`Merged: ${added} added, ${updated} updated, ${skipped} skipped${extra}`);
       }
 
       function loadSampleTrip() {
@@ -2319,10 +2328,10 @@
           budget: 25000,
           expenses: [
             { id: genId(), amount: 4200, category: 'Fuel', customCategory: '', paymentMode: 'Card', date: dayOffset(3), paidBy: me, notes: 'Full tank petrol', updatedAt: ts },
-            { id: genId(), amount: 540, category: 'Tolls & FASTag', customCategory: '', paymentMode: 'FASTag', date: dayOffset(3), paidBy: me, notes: 'Expressway tolls', updatedAt: ts },
+            { id: genId(), amount: 540, category: 'Tolls', customCategory: '', paymentMode: 'FASTag', date: dayOffset(3), paidBy: me, notes: 'Expressway tolls', updatedAt: ts },
             { id: genId(), amount: 6500, category: 'Stay', customCategory: '', paymentMode: 'UPI', date: dayOffset(2), paidBy: 'Dad', notes: 'Beach resort rooms', updatedAt: ts },
             { id: genId(), amount: 1850, category: 'Food', customCategory: '', paymentMode: 'UPI', date: dayOffset(2), paidBy: 'Mom', notes: 'Malvani seafood lunch', updatedAt: ts },
-            { id: genId(), amount: 1200, category: 'Sightseeing', customCategory: '', paymentMode: 'Cash', date: dayOffset(1), paidBy: 'Dad', notes: 'Ferry & fort tickets', updatedAt: ts },
+            { id: genId(), amount: 1200, category: 'Activities', customCategory: '', paymentMode: 'Cash', date: dayOffset(1), paidBy: 'Dad', notes: 'Ferry & fort tickets', updatedAt: ts },
             { id: genId(), amount: 2400, category: 'Shopping', customCategory: '', paymentMode: 'UPI', date: dayOffset(1), paidBy: 'Mom', notes: 'Cashews & kokum', updatedAt: ts },
             { id: genId(), amount: 1450, category: 'Food', customCategory: '', paymentMode: 'UPI', date: dayOffset(0), paidBy: me, notes: 'Highway dinner', updatedAt: ts }
           ]
@@ -2330,31 +2339,43 @@
 
         state.trips.push(sample);
         state.activeTripId = sample.id;
-        state.activeTab = 'trips';
+        state.activeWorkspace = 'trips';
+        ui.activeBottomTab = 'dashboard';
         saveState();
         closeModal('settingsModal');
         renderAll();
         showToast('Sample Trip loaded!');
-      }
-
-      /* ========================================================================
-         8. EVENT BINDINGS (ATTACHED FIRST BEFORE INITIAL RENDER)
-         ======================================================================== */
-      function bindEvents() {
-        // Header Settings & Workspace Switcher
-        $id('openSettingsBtn').addEventListener('click', openSettingsModal);
-        $id('segPersonalBtn').addEventListener('click', () => {
-          state.activeTab = 'personal';
-          saveState();
-          renderAll();
+        $id('confirmCancelBtn').addEventListener('click', () => {
+          ui.confirmCallback = null;
+          closeModal('confirmModal');
+        });
+        $id('confirmModal').addEventListener('click', (e) => {
+          if (e.target.id === 'confirmModal') {
+            ui.confirmCallback = null;
+            closeModal('confirmModal');
+          }
+        });
+        $id('confirmOkBtn').addEventListener('click', () => {
+          const cb = ui.confirmCallback;
+          ui.confirmCallback = null;
+          closeModal('confirmModal');
+          if (typeof cb === 'function') cb();
         });
         $id('segTripsBtn').addEventListener('click', () => {
-          state.activeTab = 'trips';
+          state.activeWorkspace = 'trips';
+          ui.activeDonutCat = null;
+          ui.filterCategory = 'All';
+          ui.filterPaidBy = 'All';
           saveState();
           renderAll();
         });
 
-        // Personal Month Switcher & Filters
+        // Bottom 3-Tab Navigation
+        $id('navDashboardBtn').addEventListener('click', () => { ui.activeBottomTab = 'dashboard'; renderAll(); });
+        $id('navExpensesBtn').addEventListener('click', () => { ui.activeBottomTab = 'expenses'; renderAll(); });
+        $id('navSyncBtn').addEventListener('click', () => { ui.activeBottomTab = 'sync'; renderAll(); });
+
+        // Personal Sub-Bar
         $id('prevMonthBtn').addEventListener('click', () => {
           ui.personalAllTime = false;
           ui.personalMonth--;
@@ -2371,37 +2392,12 @@
           ui.personalAllTime = !ui.personalAllTime;
           renderAll();
         });
-        $id('personalSearchInput').addEventListener('input', (e) => {
-          ui.personalSearch = e.target.value;
-          renderPersonalWorkspace();
-        });
-        $id('personalFilterCatChips').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-pcat]');
-          if (btn) { ui.personalFilterCat = btn.dataset.pcat; renderPersonalWorkspace(); }
-        });
-        $id('personalDonutBody').addEventListener('click', (e) => {
-          const row = e.target.closest('[data-donut-cat]');
-          if (!row) return;
-          const c = row.dataset.donutCat;
-          ui.personalActiveDonut = ui.personalActiveDonut === c ? null : c;
-          renderPersonalWorkspace();
-        });
-        $id('personalTrendBody').addEventListener('click', (e) => {
-          const col = e.target.closest('[data-bar-day]');
-          if (!col) return;
-          $id('personalTrendBody').querySelectorAll('.vbar-col').forEach((x) => x.classList.remove('active'));
-          col.classList.add('active');
-          $id('personalTrendSub').textContent = `${fmtShortDay(col.dataset.barDay)}: ${fmtMoney(col.dataset.barVal)}`;
-        });
-        $id('personalExpenseList').addEventListener('click', (e) => {
-          const row = e.target.closest('[data-edit-exp]');
-          if (row) openExpenseModal(row.dataset.editExp);
-        });
 
-        // Trips Bar, Quick Actions & Filters
+        // Trips Sub-Bar
         $id('tripSelect').addEventListener('change', (e) => {
           state.activeTripId = e.target.value;
-          ui.tripActiveDonut = null;
+          ui.activeDonutCat = null;
+          ui.filterPaidBy = 'All';
           saveState();
           renderAll();
         });
@@ -2421,40 +2417,202 @@
             showToast('Trip deleted');
           });
         });
-        $id('quickSmartMergeBtn').addEventListener('click', () => $id('smartMergeFileInput').click());
-        $id('quickExportTripBtn').addEventListener('click', exportActiveTripJSON);
 
-        $id('tripSearchInput').addEventListener('input', (e) => {
-          ui.tripSearch = e.target.value;
-          renderTripsWorkspace();
-        });
-        $id('tripFilterPaidByChips').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-tpaid]');
-          if (btn) { ui.tripFilterPaidBy = btn.dataset.tpaid; renderTripsWorkspace(); }
-        });
-        $id('tripDonutBody').addEventListener('click', (e) => {
+        // Dashboard Interactions
+        $id('donutBody').addEventListener('click', (e) => {
           const row = e.target.closest('[data-donut-cat]');
           if (!row) return;
           const c = row.dataset.donutCat;
-          ui.tripActiveDonut = ui.tripActiveDonut === c ? null : c;
-          renderTripsWorkspace();
+          ui.activeDonutCat = ui.activeDonutCat === c ? null : c;
+          renderDashboard();
         });
-        $id('tripTrendBody').addEventListener('click', (e) => {
+        $id('trendBody').addEventListener('click', (e) => {
           const col = e.target.closest('[data-bar-day]');
           if (!col) return;
-          $id('tripTrendBody').querySelectorAll('.vbar-col').forEach((x) => x.classList.remove('active'));
+          $id('trendBody').querySelectorAll('.vbar-col').forEach((x) => x.classList.remove('active'));
           col.classList.add('active');
-          $id('tripTrendSub').textContent = `${fmtShortDay(col.dataset.barDay)}: ${fmtMoney(col.dataset.barVal)}`;
+          $id('trendSub').textContent = `${fmtShortDay(col.dataset.barDay)}: ${fmtMoney(col.dataset.barVal)}`;
         });
-        $id('tripExpenseList').addEventListener('click', (e) => {
+
+        // Expenses Tab Filters & Edit
+        $id('expenseSearchInput').addEventListener('input', (e) => {
+          ui.searchQuery = e.target.value;
+          renderExpensesTab();
+        });
+        $id('filterCategorySelect').addEventListener('change', (e) => {
+          ui.filterCategory = e.target.value;
+          renderExpensesTab();
+        });
+        $id('filterPaymentSelect').addEventListener('change', (e) => {
+          ui.filterPayment = e.target.value;
+          renderExpensesTab();
+        });
+        $id('filterPaidByChips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-fpaid]');
+          if (btn) { ui.filterPaidBy = btn.dataset.fpaid; renderExpensesTab(); }
+        });
+        $id('expenseListContainer').addEventListener('click', (e) => {
           const row = e.target.closest('[data-edit-exp]');
           if (row) openExpenseModal(row.dataset.editExp);
+        });
+
+        // Sync Data Tab Actions
+        $id('syncExportTripJsonBtn').addEventListener('click', () => {
+          const trip = getActiveTrip();
+          if (!trip) { showToast('No active trip to export'); return; }
+          const payload = {
+            exportType: 'trip',
+            version: 5,
+            exportedAt: new Date().toISOString(),
+            exportedBy: state.myName || 'User',
+            tripName: trip.name,
+            expenses: trip.expenses || []
+          };
+          downloadFile(JSON.stringify(payload, null, 2), `${safePart(trip.name)}_${safePart(state.myName)}.json`, 'application/json');
+          showToast('Exported Trip JSON (Personal data excluded)');
+        });
+
+        $id('syncExportTripCsvBtn').addEventListener('click', () => {
+          const trip = getActiveTrip();
+          if (!trip || !trip.expenses.length) { showToast('No trip expenses to export'); return; }
+          downloadFile(buildCSV(trip.expenses, true), `${safePart(trip.name)}_${safePart(state.myName)}.csv`, 'text/csv;charset=utf-8;');
+          showToast('Exported Trip CSV');
+        });
+
+        $id('syncSmartMergeBtn').addEventListener('click', () => $id('smartMergeFileInput').click());
+        $id('smartMergeFileInput').addEventListener('change', async (e) => {
+          const files = e.target.files;
+          if (!files || !files.length) return;
+          const trip = getActiveTrip();
+          if (!trip) { showToast('Create a trip first'); e.target.value = ''; return; }
+          if (!Array.isArray(trip.expenses)) trip.expenses = [];
+
+          let added = 0, updated = 0, skipped = 0, blocked = 0;
+          for (let i = 0; i < files.length; i++) {
+            try {
+              const data = JSON.parse(await readFileAsText(files[i]));
+              if (!data || data.exportType !== 'trip' || !Array.isArray(data.expenses)) {
+                blocked++;
+                continue;
+              }
+              data.expenses.forEach((raw) => {
+                if (!raw || !raw.id) return;
+                const inc = normalizeExpense(raw, data.exportedBy || 'Family');
+                if (inc.paidBy) addFamilyMember(inc.paidBy);
+                const idx = trip.expenses.findIndex((x) => x.id === inc.id);
+                if (idx === -1) {
+                  trip.expenses.push(inc);
+                  added++;
+                } else {
+                  const incT = Date.parse(inc.updatedAt) || 0;
+                  const locT = Date.parse(trip.expenses[idx].updatedAt) || 0;
+                  if (incT > locT) {
+                    trip.expenses[idx] = inc;
+                    updated++;
+                  } else {
+                    skipped++;
+                  }
+                }
+              });
+            } catch (err) {
+              blocked++;
+            }
+          }
+          e.target.value = '';
+          saveState();
+          renderAll();
+          const extra = blocked ? ` · ${blocked} non-trip file skipped` : '';
+          showToast(`Merged: ${added} added, ${updated} updated, ${skipped} skipped${extra}`);
+        });
+
+        $id('syncExportPersonalMonthJsonBtn').addEventListener('click', () => {
+          const prefix = `${ui.personalYear}-${String(ui.personalMonth + 1).padStart(2, '0')}`;
+          const list = state.personalExpenses.filter((e) => (e.date || '').startsWith(prefix));
+          const payload = { exportType: 'personal', version: 5, exportedAt: new Date().toISOString(), scope: prefix, expenses: list };
+          downloadFile(JSON.stringify(payload, null, 2), `Personal_${prefix}_${safePart(state.myName)}.json`, 'application/json');
+          showToast('Exported Personal Month JSON');
+        });
+
+        $id('syncExportPersonalAllJsonBtn').addEventListener('click', () => {
+          const payload = { exportType: 'personal', version: 5, exportedAt: new Date().toISOString(), scope: 'all', expenses: state.personalExpenses };
+          downloadFile(JSON.stringify(payload, null, 2), `Personal_All_${safePart(state.myName)}.json`, 'application/json');
+          showToast('Exported All Personal JSON');
+        });
+
+        $id('syncExportPersonalCsvBtn').addEventListener('click', () => {
+          const list = getScopedPersonalExpenses();
+          if (!list.length) { showToast('No personal expenses to export'); return; }
+          const label = ui.personalAllTime ? 'All' : `${ui.personalYear}-${String(ui.personalMonth + 1).padStart(2, '0')}`;
+          downloadFile(buildCSV(list, false), `Personal_${label}_${safePart(state.myName)}.csv`, 'text/csv;charset=utf-8;');
+          showToast('Exported Personal CSV');
+        });
+
+        $id('syncMergePersonalBtn').addEventListener('click', () => $id('mergePersonalFileInput').click());
+        $id('mergePersonalFileInput').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          try {
+            const data = JSON.parse(await readFileAsText(file));
+            if (!data || data.exportType !== 'personal' || !Array.isArray(data.expenses)) {
+              showToast('Not a valid Personal JSON file');
+              return;
+            }
+            let added = 0, updated = 0, skipped = 0;
+            data.expenses.forEach((raw) => {
+              if (!raw || !raw.id) return;
+              const inc = normalizeExpense(raw, '');
+              const idx = state.personalExpenses.findIndex((x) => x.id === inc.id);
+              if (idx === -1) {
+                state.personalExpenses.push(inc);
+                added++;
+              } else if ((Date.parse(inc.updatedAt) || 0) > (Date.parse(state.personalExpenses[idx].updatedAt) || 0)) {
+                state.personalExpenses[idx] = inc;
+                updated++;
+              } else {
+                skipped++;
+              }
+            });
+            saveState();
+            renderAll();
+            showToast(`Personal merged: ${added} added, ${updated} updated, ${skipped} skipped`);
+          } catch (err) {
+            showToast('Could not read Personal JSON file');
+          }
+        });
+
+        $id('syncFullBackupBtn').addEventListener('click', () => {
+          const payload = { exportType: 'full_backup', version: 5, exportedAt: new Date().toISOString(), state };
+          downloadFile(JSON.stringify(payload, null, 2), `TripLedger_FullBackup_${todayISO()}.json`, 'application/json');
+          showToast('Full Backup exported');
+        });
+
+        $id('syncFullRestoreBtn').addEventListener('click', () => $id('fullRestoreFileInput').click());
+        $id('fullRestoreFileInput').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          try {
+            const data = JSON.parse(await readFileAsText(file));
+            if (!data || data.exportType !== 'full_backup' || !data.state) {
+              showToast('Not a valid Full Backup file');
+              return;
+            }
+            openConfirm('Restore Full Backup?', 'This will replace all current Trips, Personal expenses, and Settings on this device.', 'Restore', () => {
+              state = migrateState(data.state);
+              saveState();
+              renderAll();
+              showToast('Backup restored');
+            });
+          } catch (err) {
+            showToast('Could not read backup file');
+          }
         });
 
         // Floating "+" FAB
         $id('fabAddBtn').addEventListener('click', () => openExpenseModal(null));
 
-        // Modal Close Buttons & Backdrop Clicks
+        // Modal Close Buttons & Backdrops
         $id('closeExpenseModalBtn').addEventListener('click', () => closeModal('expenseModal'));
         $id('expenseModal').addEventListener('click', (e) => { if (e.target.id === 'expenseModal') closeModal('expenseModal'); });
         $id('closeTripModalBtn').addEventListener('click', () => closeModal('tripModal'));
@@ -2505,62 +2663,15 @@
           renderExpenseModalChips();
           showToast(`Added ${canonical}`);
         });
-
-        $id('saveExpenseBtn').addEventListener('click', () => {
-          const errEl = $id('expFormError');
-          const amt = parseFloat($id('expAmountInput').value.replace(/,/g, '').trim());
-          if (isNaN(amt) || amt <= 0) {
-            errEl.textContent = 'Please enter a valid amount.';
-            errEl.style.display = 'block';
-            showToast('Enter a valid amount');
-            $id('expAmountInput').focus();
-            return;
-          }
-          errEl.style.display = 'none';
-
-          const isTrips = state.activeTab === 'trips';
-          const id = $id('expIdInput').value;
-          const date = $id('expDateInput').value || todayISO();
-          const notes = $id('expNotesInput').value.trim();
-          const customCategory = ui.formCategory === 'Other' ? $id('expCustomCatInput').value.trim() : '';
-          const inlineName = $id('expAddMemberInput').value.trim();
-          let paidBy = '';
-          if (isTrips) {
-            paidBy = (ui.showAddMemberInline && inlineName) ? addFamilyMember(inlineName) : (ui.formPaidBy || state.myName.trim() || 'Me');
-            if (paidBy) addFamilyMember(paidBy);
-          }
-
-          const list = isTrips ? getActiveTrip().expenses : state.personalExpenses;
-          const entry = {
-            id: id || genId(),
-            amount: amt,
-            category: ui.formCategory,
-            customCategory,
-            paymentMode: ui.formPayment,
-            date,
-            paidBy,
-            notes,
-            updatedAt: new Date().toISOString()
-          };
-
-          if (id) {
-            const idx = list.findIndex((x) => x.id === id);
-            if (idx !== -1) list[idx] = entry;
-            showToast('Expense updated');
-          } else {
-            list.push(entry);
-            showToast('Expense added');
-          }
-          saveState();
-          closeModal('expenseModal');
-          renderAll();
+        $id('expAddMemberInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); $id('expAddMemberSaveBtn').click(); }
         });
 
         $id('deleteExpenseBtn').addEventListener('click', () => {
           const id = $id('expIdInput').value;
           if (!id) return;
           openConfirm('Delete Expense?', 'Remove this expense permanently?', 'Delete', () => {
-            if (state.activeTab === 'trips') {
+            if (state.activeWorkspace === 'trips') {
               const t = getActiveTrip();
               if (t) t.expenses = t.expenses.filter((e) => e.id !== id);
             } else {
@@ -2615,13 +2726,8 @@
           renderAll();
           showToast('Name saved');
         });
-
-        $id('themeDarkBtn').addEventListener('click', () => {
-          state.theme = 'dark';
-          $id('themeDarkBtn').classList.add('active');
-          $id('themeLightBtn').classList.remove('active');
-          saveState();
-          renderAll();
+        $id('setMyNameInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); $id('saveMyNameBtn').click(); }
         });
         $id('themeLightBtn').addEventListener('click', () => {
           state.theme = 'light';
@@ -2654,124 +2760,20 @@
           renderSettingsMembers();
           showToast(`Added ${canonical}`);
         });
-
-        $id('settingsMemberChips').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-remove-member]');
-          if (!btn) return;
-          const target = btn.dataset.removeMember;
-          state.familyMembers = state.familyMembers.filter((m) => m !== target);
-          saveState();
-          renderSettingsMembers();
-          showToast(`Removed ${target}`);
+        $id('settingsAddMemberInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); $id('settingsAddMemberBtn').click(); }
         });
 
         $id('loadSampleTripBtn').addEventListener('click', loadSampleTrip);
-
-        // Export & Backup Hub
-        $id('exportTripJsonBtn').addEventListener('click', exportActiveTripJSON);
-        $id('exportTripCsvBtn').addEventListener('click', exportActiveTripCSV);
-        $id('settingsSmartMergeBtn').addEventListener('click', () => $id('smartMergeFileInput').click());
-        $id('smartMergeFileInput').addEventListener('change', (e) => {
-          handleSmartMergeFiles(e.target.files);
-          e.target.value = '';
-        });
-
-        $id('exportPersonalMonthJsonBtn').addEventListener('click', () => {
-          const prefix = `${ui.personalYear}-${String(ui.personalMonth + 1).padStart(2, '0')}`;
-          const list = state.personalExpenses.filter((e) => (e.date || '').startsWith(prefix));
-          downloadFile(JSON.stringify({ exportType: 'personal', version: 5, exportedAt: new Date().toISOString(), scope: prefix, expenses: list }, null, 2), `Personal_${prefix}_${safePart(state.myName)}.json`, 'application/json');
-          showToast('Exported Personal Month JSON');
-        });
-        $id('exportPersonalMonthCsvBtn').addEventListener('click', () => {
-          const prefix = `${ui.personalYear}-${String(ui.personalMonth + 1).padStart(2, '0')}`;
-          const list = state.personalExpenses.filter((e) => (e.date || '').startsWith(prefix));
-          if (!list.length) { showToast('No expenses in selected month'); return; }
-          downloadFile(buildCSV(list, false), `Personal_${prefix}_${safePart(state.myName)}.csv`, 'text/csv;charset=utf-8;');
-          showToast('Exported Personal Month CSV');
-        });
-        $id('exportPersonalAllJsonBtn').addEventListener('click', () => {
-          downloadFile(JSON.stringify({ exportType: 'personal', version: 5, exportedAt: new Date().toISOString(), scope: 'all', expenses: state.personalExpenses }, null, 2), `Personal_All_${safePart(state.myName)}.json`, 'application/json');
-          showToast('Exported All Personal JSON');
-        });
-        $id('exportPersonalAllCsvBtn').addEventListener('click', () => {
-          if (!state.personalExpenses.length) { showToast('No personal expenses to export'); return; }
-          downloadFile(buildCSV(state.personalExpenses, false), `Personal_All_${safePart(state.myName)}.csv`, 'text/csv;charset=utf-8;');
-          showToast('Exported All Personal CSV');
-        });
-
-        $id('mergePersonalBtn').addEventListener('click', () => $id('mergePersonalFileInput').click());
-        $id('mergePersonalFileInput').addEventListener('change', (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const r = new FileReader();
-          r.onload = (ev) => {
-            try {
-              const data = JSON.parse(ev.target.result);
-              if (!data || data.exportType !== 'personal' || !Array.isArray(data.expenses)) {
-                showToast('Not a valid Personal JSON file');
-                return;
-              }
-              let added = 0, updated = 0;
-              data.expenses.forEach((raw) => {
-                if (!raw || !raw.id) return;
-                const inc = normalizeExpense(raw, '');
-                const idx = state.personalExpenses.findIndex((x) => x.id === inc.id);
-                if (idx === -1) { state.personalExpenses.push(inc); added++; }
-                else if ((Date.parse(inc.updatedAt) || 0) > (Date.parse(state.personalExpenses[idx].updatedAt) || 0)) {
-                  state.personalExpenses[idx] = inc;
-                  updated++;
-                }
-              });
-              saveState();
-              renderAll();
-              showToast(`Personal merged: ${added} added, ${updated} updated`);
-            } catch (err) {
-              showToast('Could not read file');
-            }
-          };
-          r.readAsText(file);
-          e.target.value = '';
-        });
-
-        $id('fullBackupBtn').addEventListener('click', () => {
-          downloadFile(JSON.stringify({ exportType: 'full_backup', version: 5, exportedAt: new Date().toISOString(), state }, null, 2), `TripLedger_FullBackup_${todayISO()}.json`, 'application/json');
-          showToast('Full device backup saved');
-        });
-        $id('fullRestoreBtn').addEventListener('click', () => $id('fullRestoreFileInput').click());
-        $id('fullRestoreFileInput').addEventListener('change', (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const r = new FileReader();
-          r.onload = (ev) => {
-            try {
-              const data = JSON.parse(ev.target.result);
-              if (!data || data.exportType !== 'full_backup' || !data.state) {
-                showToast('Invalid Full Backup file');
-                return;
-              }
-              openConfirm('Restore Full Backup?', 'This will replace all current Trips, Personal expenses, and Settings on this device.', 'Restore', () => {
-                state = migrateState(data.state);
-                saveState();
-                closeModal('settingsModal');
-                renderAll();
-                showToast('Backup restored');
-              });
-            } catch (err) {
-              showToast('Could not read backup file');
-            }
-          };
-          r.readAsText(file);
-          e.target.value = '';
-        });
       }
 
       /* ========================================================================
-         9. INIT — BIND LISTENERS FIRST, THEN LOAD & RENDER
+         8. INIT
          ======================================================================== */
       bindEvents();
       loadState();
       renderAll();
-    })();
+    });
   </script>
 </body>
 </html>
