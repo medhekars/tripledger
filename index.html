@@ -81,6 +81,15 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
+      touch-action: auto !important;
+      pointer-events: auto !important;
+      font-size: 16px;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -891,6 +900,8 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: rgba(0, 0, 0, 0.68);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -912,7 +923,7 @@
       border-top: 1px solid var(--border-strong);
       border-top-left-radius: var(--radius-lg);
       border-top-right-radius: var(--radius-lg);
-      padding: 12px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 18px calc(120px + env(safe-area-inset-bottom, 0px));
       box-shadow: var(--shadow-lg);
     }
 
@@ -2357,7 +2368,7 @@
         const inp = $('expAddMemberInput');
         if (!inp) return;
         const val = inp.value.trim();
-        if (!val) { showToast('Enter a name first'); inp.focus(); return; }
+        if (!val) { showToast('Enter a name first'); return; }
         const canonical = addFamilyMember(val);
         ui.formPaidBy = canonical;
         ui.showAddMemberInline = false;
@@ -2383,7 +2394,7 @@
         const inp = $('settingsAddMemberInput');
         if (!inp) return;
         const val = inp.value.trim();
-        if (!val) { showToast('Enter a member name'); inp.focus(); return; }
+        if (!val) { showToast('Enter a member name'); return; }
         const canonical = addFamilyMember(val);
         inp.value = '';
         saveState();
@@ -2399,7 +2410,6 @@
         if (!amount || amount <= 0) {
           if (errEl) { errEl.textContent = 'Please enter a valid amount greater than 0.'; errEl.style.display = 'block'; }
           showToast('Enter a valid amount');
-          if (amtEl) amtEl.focus();
           return;
         }
         if (errEl) errEl.style.display = 'none';
@@ -2457,7 +2467,6 @@
         if (!name) {
           if (errEl) { errEl.textContent = 'Please enter a trip name.'; errEl.style.display = 'block'; }
           showToast('Enter a trip name');
-          if (nameEl) nameEl.focus();
           return;
         }
         if (errEl) errEl.style.display = 'none';
@@ -2483,6 +2492,9 @@
       }
 
       document.addEventListener('click', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
+          return;
+        }
         const target = e.target.closest('[data-action]');
         if (!target) return;
         const action = target.dataset.action;
@@ -2573,7 +2585,6 @@
           case 'pick-cat':
             ui.formCategory = target.dataset.cat;
             renderExpenseModalChips();
-            if (ui.formCategory === 'Other' && $('expCustomCatInput')) $('expCustomCatInput').focus();
             break;
 
           case 'pick-pay':
@@ -2586,7 +2597,6 @@
               ui.showAddMemberInline = true;
               if ($('expAddMemberInput')) $('expAddMemberInput').value = '';
               renderExpenseModalChips();
-              if ($('expAddMemberInput')) $('expAddMemberInput').focus();
             } else {
               ui.showAddMemberInline = false;
               ui.formPaidBy = target.dataset.paid;
