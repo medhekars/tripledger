@@ -1197,6 +1197,7 @@
       <section class="tab-view" id="tabExpenses">
         <input type="text" id="expenseSearchInput" class="search-input" placeholder="Search notes, category, payment, paid by..." />
         <div class="chip-strip" id="filterCategoryChips"></div>
+        <div class="chip-strip" id="filterPaymentChips"></div>
         <div class="chip-strip" id="filterPaidByChips" style="display:none;"></div>
         <div id="expenseListContainer"></div>
       </section>
@@ -1535,6 +1536,7 @@
         personalAllTime: false,
         searchQuery: '',
         filterCategory: 'All',
+        filterPayment: 'All',
         filterPaidBy: 'All',
         activeDonutCat: null,
         formCategory: 'Milk',
@@ -1887,9 +1889,10 @@
           } else {
             const map = {};
             expenses.forEach((e) => {
-              const c = (e.category === 'Other' && e.customCategory)
-                ? ('Other · ' + e.customCategory)
-                : (e.category || 'Other');
+              const rawCat = String(e.category || 'Other');
+              const c = (rawCat === 'Other' || rawCat.startsWith('Other · ') || rawCat.startsWith('Other - '))
+                ? 'Other'
+                : rawCat;
               map[c] = (map[c] || 0) + Math.max(0, Number(e.amount || 0));
             });
             const sorted = Object.keys(map).map((k) => ({ id: k, amount: map[k], meta: getCatMeta(k) })).sort((a, b) => b.amount - a.amount);
@@ -2006,6 +2009,14 @@
               '<button type="button" class="filter-chip' + (ui.filterCategory === c.id ? ' active' : '') + '" data-action="filter-cat" data-cat="' + esc(c.id) + '">' + c.emoji + ' ' + esc(c.id) + '</button>'
             ).join('');
         }
+        const payStrip = $('filterPaymentChips');
+        if (payStrip) {
+          payStrip.innerHTML =
+            '<button type="button" class="filter-chip' + (ui.filterPayment === 'All' ? ' active' : '') + '" data-action="filter-pay" data-pay="All">All Payments</button>' +
+            PAYMENT_MODES.map((m) =>
+              '<button type="button" class="filter-chip' + (ui.filterPayment === m ? ' active' : '') + '" data-action="filter-pay" data-pay="' + esc(m) + '">' + esc(m) + '</button>'
+            ).join('');
+        }
 
         const paidStrip = $('filterPaidByChips');
         if (paidStrip) {
@@ -2028,6 +2039,9 @@
         let list = expenses.slice();
         if (ui.filterCategory !== 'All') {
           list = list.filter((e) => e.category === ui.filterCategory);
+        }
+        if (ui.filterPayment !== 'All') {
+          list = list.filter((e) => (e.paymentMode || 'UPI') === ui.filterPayment);
         }
         if (isTrips && ui.filterPaidBy !== 'All') {
           list = list.filter((e) => (e.paidBy || '').trim() === ui.filterPaidBy);
@@ -2522,6 +2536,7 @@
             state.activeWorkspace = target.dataset.workspace === 'trips' ? 'trips' : 'personal';
             ui.activeDonutCat = null;
             ui.filterCategory = 'All';
+            ui.filterPayment = 'All';
             ui.filterPaidBy = 'All';
             saveState();
             renderAll();
@@ -2707,6 +2722,11 @@
 
           case 'filter-cat':
             ui.filterCategory = target.dataset.cat;
+            renderExpensesTab();
+            break;
+
+          case 'filter-pay':
+            ui.filterPayment = target.dataset.pay;
             renderExpensesTab();
             break;
 
